@@ -1,0 +1,28 @@
+[package]
+name = "pqp"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+description = "pqp (post-quantum privacy): RFC 9980 post-quantum OpenPGP with a GPG-style command line"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "pqp"
+path = "src/main.rs"
+
+[dev-dependencies]
+tempfile = "3.20"
+
+[dependencies]
+anyhow = "1.0"
+bytes = "1"
+clap = { version = "4.5", features = ["derive", "env"] }
+cpufeatures = "0.3"
+dirs = "6.0"
+pgp = { version = "0.21.1", features = ["pqc"] }
+rand = "0.8"
+rpassword = "7.4"
+smallvec = "1.15"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(aes_armv8)", "cfg(polyval_armv8)"] }
