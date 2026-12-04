@@ -1,9 +1,8 @@
-# pqp — post-quantum privacy
+# pqp -[ post-quantum privacy
 
-`pqp` is a small OpenPGP tool that uses only **post-quantum cryptography** as
-specified by **RFC 9980**. Its command line follows GnuPG, so the usual
-`-e -d -s -b --verify -r -u -a -o` commands work as expected. Its formats do
-**not** follow GnuPG's: nothing classical or legacy is accepted.
+`pqp` is a small OpenPGP tool that only uses  **post-quantum cryptography** as
+specified by **RFC 9980**. Its command line follows GnuPG so the usual
+`-e -d -s -b --verify -r -u -a -o` commands work as expected but its formats don't, nothing classical or legacy is accepted.
 
 | What | Algorithm |
 |---|---|
@@ -12,7 +11,7 @@ specified by **RFC 9980**. Its command line follows GnuPG, so the usual
 | Data | AES-256-OCB, RFC 9580 SEIPDv2 (authenticated), hardware AES |
 | Keys | OpenPGP v6 only |
 
-The composite algorithms remain secure as long as **either** half holds: an
+The composite algorithms remain secure as long as either half holds, an
 attacker must break both the post-quantum and the elliptic-curve component.
 
 ## What pqp refuses
@@ -30,6 +29,8 @@ attacker must break both the post-quantum and the elliptic-curve component.
 cargo build --release
 ./target/release/pqp --version
 ```
+I also provided a script that cross-compiles for win/mac/linux  
+
 
 `--version` shows the AES backend in use. On Apple Silicon it uses the ARMv8
 Crypto Extensions, and on x86-64 it uses AES-NI. Both are detected at runtime.
@@ -67,8 +68,8 @@ pqp --verify -o content.txt signed.gpg
 
 ### Key selection
 
-- An **e-mail address** matches exactly: `-r bob@example.com`.
-- **16 or more hex digits** are a key ID or fingerprint prefix (for v6 keys,
+- An e-mail address matches exactly: `-r bob@example.com`.
+- 16 or more hex digits are a key ID or fingerprint prefix (for v6 keys,
   the key ID is the first 16 digits). Shorter hex such as `0xABCD` is refused.
 - Anything else matches a user-ID substring: `-r Bob`. Words such as `Ed` or
   `Ada` stay names; they are never treated as fingerprint fragments.
@@ -77,7 +78,7 @@ pqp --verify -o content.txt signed.gpg
 
 ### Expiry
 
-New keys expire after **2 years** by default. EXPIRE can be `1y`, `6m`, `90d`,
+New keys expire after 2 years by default. EXPIRE can be `1y`, `6m`, `90d`,
 `2w`, `30` (days), `2028-12-31`, or `never`.
 
 ```console
@@ -95,7 +96,7 @@ pqp -a --export <FINGERPRINT> -o alice.asc   # then send the updated key
 ### Revocation
 
 Key generation also stores a revocation certificate in
-`~/.pqp/revocs/<FINGERPRINT>.rev`. Like GnuPG's, it is *disarmed*: delete the
+`~/.pqp/revocs/<FINGERPRINT>.rev`. Like GnuPG's, it is disarmed: delete the
 `:` before `-----BEGIN` to use it. A fresh one can be made at any time:
 
 ```console
@@ -111,14 +112,14 @@ reported as BAD. Importing an old copy of the key never removes a revocation.
 - Sources: `--passphrase-file FILE` (first line), `PQP_PASSPHRASE`, or
   `--passphrase` (visible in the process list). If none is given, pqp prompts
   on the terminal. `--passphrase-file` cannot be combined with the other two.
-- In `--batch` mode a new key **requires** a passphrase. Use `--passphrase ''`
+- In `--batch` mode a new key requires a passphrase. Use `--passphrase ''`
   to create an unprotected key on purpose.
 - Secret keys are protected with AES-256-OCB and Argon2 (RFC 9106 parameters:
   t=3, p=4, 64 MiB).
 
 ### Output files
 
-Files are written with mode **0600** through a temporary file and an atomic
+Files are written with mode 0600 through a temporary file and an atomic
 rename. An existing file is overwritten only with `--yes`. Without `-o`,
 output names follow GnuPG (`.gpg`, `.asc`, `.sig`), and stdin goes to stdout.
 
