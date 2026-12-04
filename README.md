@@ -176,3 +176,15 @@ src/util.rs     files, passphrases, dates
 src/suite.rs    RFC 9980 suites
 src/accel.rs    AES backend report
 ```
+
+## License
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](LICENSE-MIT))
+
+at your option.
+
+The Rust crates linked into the binary keep their own licenses; the full
+texts are reproduced in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).

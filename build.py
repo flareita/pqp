@@ -224,6 +224,19 @@ def write_checksums(version: str, *, dry_run: bool) -> None:
     print(f"wrote {checksums} with {len(files)} entries")
 
 
+def install_licenses(*, dry_run: bool) -> None:
+    """Copy license texts next to the binaries, for release archives."""
+    for name in ("LICENSE-APACHE", "LICENSE-MIT", "THIRD-PARTY-LICENSES.md"):
+        source = ROOT / name
+        destination = DIST / name
+        if dry_run:
+            print(f"  -> {destination}")
+        else:
+            DIST.mkdir(exist_ok=True)
+            shutil.copy2(source, destination)
+            print(f"  -> {destination}")
+
+
 def list_targets(host: str) -> None:
     print(f"host: {host}")
     for target in TARGETS:
@@ -308,6 +321,7 @@ def main() -> int:
         install(binary, target, version, dry_run=args.dry_run)
 
     write_checksums(version, dry_run=args.dry_run)
+    install_licenses(dry_run=args.dry_run)
     return 0
 
 
