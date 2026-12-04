@@ -149,8 +149,8 @@ authenticated.
 
 Tested against `rsop` 0.12 (RFC 9980 profile) in both directions: encryption,
 decryption, and signature creation and verification. The test suite includes
-the RFC 9980 Appendix A vectors. GnuPG 2.5 cannot interoperate, because it uses
-the LibrePGP Kyber encoding rather than RFC 9980.
+the ML-DSA-65/87 vectors from RFC 9980 Appendix A. GnuPG 2.5 cannot
+interoperate, because it uses the LibrePGP Kyber encoding rather than RFC 9980.
 
 ## Tests
 
@@ -158,7 +158,8 @@ the LibrePGP Kyber encoding rather than RFC 9980.
 cargo test
 ```
 
-The tests cover the RFC 9980 vectors and the full flow between two keyrings.
+The tests cover the ML-DSA-65/87 vectors from RFC 9980 Appendix A and the full
+flow between two keyrings.
 They also cover tamper detection, expired keys (with a simulated clock that is
 only compiled into debug builds), revocation, strict key selection, passphrase
 handling, file permissions, and the rejection of classical keys, SEIPDv1 and
