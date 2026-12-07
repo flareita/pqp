@@ -1,3 +1,6 @@
+// Copyright 2026 flare
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Reports the AES implementation in use.  The RustCrypto `aes` crate uses
 //! the CPU AES instructions (ARMv8 Crypto Extensions, AES-NI) when present,
 //! detected at runtime, and falls back to a constant-time software version.

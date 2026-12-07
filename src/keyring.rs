@@ -1,3 +1,6 @@
+// Copyright 2026 flare
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Key storage, lookup, algorithm policy, and key validity (expiry and
 //! revocation).
 

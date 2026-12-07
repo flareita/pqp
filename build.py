@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright 2026 flare
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 """Build pqp release binaries for every supported platform.
 
 The script writes the binaries and their checksums to ``dist/`` using the

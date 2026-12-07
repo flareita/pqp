@@ -1,3 +1,6 @@
+// Copyright 2026 flare
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! pqp — post-quantum privacy.
 //!
 //! RFC 9980 post-quantum OpenPGP with a GnuPG-style command line.  Only v6

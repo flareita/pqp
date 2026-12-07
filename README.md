@@ -179,6 +179,8 @@ src/accel.rs    AES backend report
 
 ## License
 
+pqp is written by [flare](https://github.com/flareita).
+
 Licensed under either of
 
 - Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))

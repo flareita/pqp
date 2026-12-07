@@ -1,3 +1,6 @@
+// Copyright 2026 flare
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Key generation and maintenance, signing, verification, encryption and
 //! decryption.  Only RFC 9980 keys and RFC 9580 SEIPDv2 with AES-256 are used.
 
