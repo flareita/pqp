@@ -8,6 +8,7 @@
 //! and data is encrypted only with AES-256-OCB (RFC 9580 SEIPDv2).
 
 mod accel;
+mod checksum;
 mod keyring;
 mod ops;
 mod suite;
@@ -41,12 +42,15 @@ use crate::{
         pqp --quick-generate-key 'Alice <alice@example.com>' default default 2y\n  \
         pqp -a --export alice@example.com > alice.asc\n  \
         pqp --import bob.asc\n  \
-        pqp -se -r bob@example.com -o message.gpg message.txt\n  \
-        pqp -d -o message.txt message.gpg\n  \
+        pqp -se -r bob@example.com -o message.pqp message.txt\n  \
+        pqp -d -o message.txt message.pqp\n  \
+        pqp -c -o backup.tar.pqp backup.tar      (password only)\n  \
         pqp -b -a message.txt            (writes message.txt.asc)\n  \
         pqp --verify message.txt.asc message.txt\n  \
         pqp --quick-set-expire FINGERPRINT 1y\n  \
-        pqp --generate-revocation alice@example.com -o alice.rev"
+        pqp --generate-revocation alice@example.com -o alice.rev\n  \
+        pqp --print-md SHA256 file.iso\n  \
+        pqp --hmac SHA3-256 --hmac-key-file key.bin file.iso"
 )]
 struct Cli {
     // ---- commands
@@ -59,6 +63,9 @@ struct Cli {
     /// Sign (inline), or sign and encrypt together with -e
     #[arg(short = 's', long = "sign", action = ArgAction::SetTrue)]
     sign: bool,
+    /// Encrypt with a password (combine with -e to allow both)
+    #[arg(short = 'c', long = "symmetric", action = ArgAction::SetTrue)]
+    symmetric: bool,
     /// Make a detached signature
     #[arg(short = 'b', long = "detach-sign", action = ArgAction::SetTrue)]
     detach_sign: bool,
@@ -99,11 +106,23 @@ struct Cli {
         value_name = "NAME"
     )]
     generate_revocation: Option<String>,
+    /// Print the message digest of FILES (or stdin) with ALGO
+    #[arg(long = "print-md", value_name = "ALGO")]
+    print_md: Option<String>,
+    /// Print every supported message digest of FILES (or stdin)
+    #[arg(long = "print-mds", action = ArgAction::SetTrue)]
+    print_mds: bool,
+    /// Print the HMAC of FILES (or stdin) with ALGO, keyed by --hmac-key-file
+    #[arg(long = "hmac", value_name = "ALGO")]
+    hmac: Option<String>,
     /// Show version, algorithms and the AES backend
     #[arg(long = "version", action = ArgAction::SetTrue)]
     version: bool,
 
     // ---- options
+    /// HMAC key: the whole FILE, byte for byte ("-" for stdin)
+    #[arg(long = "hmac-key-file", value_name = "FILE")]
+    hmac_key_file: Option<PathBuf>,
     /// Recipient (repeatable)
     #[arg(short = 'r', long = "recipient", value_name = "NAME")]
     recipients: Vec<String>,
@@ -186,12 +205,23 @@ fn run() -> Result<i32> {
         cli.generate_key,
         cli.quick_set_expire.is_some(),
         cli.generate_revocation.is_some(),
-        cli.encrypt || cli.sign || cli.detach_sign,
+        cli.encrypt || cli.symmetric || cli.sign || cli.detach_sign,
+        cli.print_md.is_some() || cli.print_mds,
+        cli.hmac.is_some(),
     ];
     match commands.iter().filter(|c| **c).count() {
         0 => bail!("no command given; see pqp --help"),
         1 => {}
         _ => bail!("conflicting commands"),
+    }
+    if cli.hmac_key_file.is_some() && cli.hmac.is_none() {
+        bail!("--hmac-key-file needs --hmac");
+    }
+    if cli.print_md.is_some() || cli.print_mds {
+        return print_mds(&cli);
+    }
+    if let Some(algo) = &cli.hmac {
+        return print_hmac(&cli, algo);
     }
 
     let home = match &cli.homedir {
@@ -232,10 +262,10 @@ fn run() -> Result<i32> {
     if cli.verify {
         return verify(&keyring, &cli);
     }
-    if cli.detach_sign && cli.encrypt {
-        bail!("--detach-sign cannot be combined with --encrypt");
+    if cli.detach_sign && (cli.encrypt || cli.symmetric) {
+        bail!("--detach-sign cannot be combined with --encrypt or --symmetric");
     }
-    if cli.encrypt {
+    if cli.encrypt || cli.symmetric {
         return encrypt(&keyring, &cli, &unlock);
     }
     sign(&keyring, &cli, &unlock)
@@ -274,8 +304,8 @@ impl Cli {
         }
     }
 
-    /// GnuPG naming: FILE.gpg, FILE.asc with --armor, FILE.sig for binary
-    /// detached signatures; stdin goes to stdout.
+    /// GnuPG naming with pqp's own extension: FILE.pqp, FILE.asc with --armor,
+    /// FILE.sig for binary detached signatures; stdin goes to stdout.
     fn output_for(&self, input: &Path, detached: bool) -> PathBuf {
         if let Some(output) = &self.output {
             return output.clone();
@@ -286,7 +316,7 @@ impl Cli {
         let extension = match (detached, self.armor) {
             (_, true) => "asc",
             (true, false) => "sig",
-            (false, false) => "gpg",
+            (false, false) => "pqp",
         };
         let mut path = input.as_os_str().to_os_string();
         path.push(".");
@@ -311,6 +341,91 @@ fn print_version() {
     println!("Encryption: ML-KEM-768+X25519, ML-KEM-1024+X448 (RFC 9980)");
     println!("Cipher:     AES-256-OCB, RFC 9580 SEIPDv2 (authenticated)");
     println!("AES:        {}", accel::aes_backend());
+    println!("Hash:       SHA256, SHA384, SHA512, SHA3-256, SHA3-384, SHA3-512");
+    println!("HMAC:       SHA256, SHA384, SHA512, SHA3-256, SHA3-384, SHA3-512");
+}
+
+// ---------------------------------------------------------------- digests
+
+/// `--print-md ALGO` and `--print-mds`, in GnuPG's format. `--print-md '*'`
+/// is the same as `--print-mds`.
+fn print_mds(cli: &Cli) -> Result<i32> {
+    let algos: Vec<checksum::Algo> = match cli.print_md.as_deref() {
+        Some("*") | None => checksum::Algo::ALL.to_vec(),
+        Some(name) => vec![checksum::Algo::parse(name)?],
+    };
+    let labelled = cli.print_mds || cli.print_md.as_deref() == Some("*");
+    digest_files(
+        cli,
+        || Ok(algos.iter().map(|a| a.hasher()).collect()),
+        |i| labelled.then(|| algos[i].name()),
+    )
+}
+
+/// `--hmac ALGO --hmac-key-file KEY [FILES]`, printed like `--print-md`.
+fn print_hmac(cli: &Cli, algo: &str) -> Result<i32> {
+    let algo = checksum::Algo::parse(algo)?;
+    let Some(key_file) = &cli.hmac_key_file else {
+        bail!("--hmac needs --hmac-key-file FILE");
+    };
+    let key = if key_file == Path::new("-") {
+        if cli.args.is_empty() || cli.args.iter().any(|a| a == "-") {
+            bail!("the HMAC key and the data cannot both come from stdin");
+        }
+        let mut key = Vec::new();
+        io::Read::read_to_end(&mut io::stdin().lock(), &mut key)
+            .context("reading the HMAC key from stdin")?;
+        key
+    } else {
+        fs::read(key_file)
+            .with_context(|| format!("reading HMAC key file {}", key_file.display()))?
+    };
+    if key.is_empty() {
+        bail!("the HMAC key is empty");
+    }
+    if key.len() < algo.output_len() {
+        cli.note(format!(
+            "warning: the HMAC key has {} bytes; HMAC-{} needs at least {} for full strength",
+            key.len(),
+            algo.name(),
+            algo.output_len()
+        ));
+    }
+    digest_files(cli, || Ok(vec![algo.hmac(&key)]), |_| None)
+}
+
+/// Streams each file (stdin without FILES) through fresh hashers and prints
+/// one GnuPG-style line per hasher. A file that cannot be read is reported
+/// and skipped, and the exit status becomes 2, as in GnuPG.
+fn digest_files(
+    cli: &Cli,
+    make: impl Fn() -> Result<Vec<Box<dyn checksum::Hasher>>>,
+    label: impl Fn(usize) -> Option<&'static str>,
+) -> Result<i32> {
+    let files: Vec<&str> = if cli.args.is_empty() {
+        vec!["-"]
+    } else {
+        cli.args.iter().map(String::as_str).collect()
+    };
+    let mut status = 0;
+    let mut stdout = io::stdout().lock();
+    for file in files {
+        let mut hashers = make()?;
+        let read =
+            checksum::open(file).and_then(|reader| checksum::digest_reader(reader, &mut hashers));
+        if let Err(error) = read {
+            eprintln!("pqp: {file}: {error}");
+            status = 2;
+            continue;
+        }
+        let name = (file != "-").then_some(file);
+        for (i, hasher) in hashers.into_iter().enumerate() {
+            let line = checksum::format_gpg(name, label(i), &hasher.finish());
+            stdout.write_all(line.as_bytes())?;
+        }
+    }
+    stdout.flush()?;
+    Ok(status)
 }
 
 // ---------------------------------------------------------------- keys
@@ -591,8 +706,11 @@ fn sign(keyring: &Keyring, cli: &Cli, unlock: &Unlock<'_>) -> Result<i32> {
 }
 
 fn encrypt(keyring: &Keyring, cli: &Cli, unlock: &Unlock<'_>) -> Result<i32> {
-    if cli.recipients.is_empty() {
+    if cli.encrypt && cli.recipients.is_empty() {
         bail!("--encrypt needs at least one --recipient");
+    }
+    if !cli.encrypt && !cli.recipients.is_empty() {
+        bail!("--recipient needs --encrypt (use -c -e -r to allow a password and keys)");
     }
     let input = cli.single_input()?;
     let recipients = ops::recipients(keyring, &cli.recipients)?;
@@ -604,8 +722,26 @@ fn encrypt(keyring: &Keyring, cli: &Cli, unlock: &Unlock<'_>) -> Result<i32> {
     for recipient in &recipients {
         cli.note(format!("encrypting to {}", recipient.describe()));
     }
+    let password = if cli.symmetric {
+        Some(util::new_message_password(
+            unlock.passphrase,
+            unlock.can_prompt,
+        )?)
+    } else {
+        None
+    };
+    if password.is_some() {
+        cli.note("encrypting with a password");
+    }
     let data = util::read_input(&input)?;
-    let output = ops::encrypt(&recipients, signer.as_ref(), data, cli.armor, unlock)?;
+    let output = ops::encrypt(
+        &recipients,
+        password.as_ref(),
+        signer.as_ref(),
+        data,
+        cli.armor,
+        unlock,
+    )?;
     let target = cli.output_for(&input, false);
     cli.write(&target, &output)?;
     if let Some(signer) = &signer {
@@ -619,7 +755,10 @@ fn decrypt(keyring: &Keyring, cli: &Cli, unlock: &Unlock<'_>) -> Result<i32> {
     let ciphertext = util::read_input(&input)?;
     let result = ops::decrypt(keyring, &ciphertext, cli.local_user.as_deref(), unlock)?;
     util::write_output(cli.output.as_deref(), &result.plaintext, cli.yes)?;
-    cli.note(format!("decrypted with {}", result.key.describe()));
+    match &result.key {
+        Some(key) => cli.note(format!("decrypted with {}", key.describe())),
+        None => cli.note("decrypted with the message password"),
+    }
     Ok(match result.signature {
         None => {
             cli.note("note: the message is not signed; its sender is not authenticated");

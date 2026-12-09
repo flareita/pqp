@@ -3,6 +3,7 @@
 
 //! Key generation and maintenance, signing, verification, encryption and
 //! decryption.  Only RFC 9980 keys and RFC 9580 SEIPDv2 with AES-256 are used.
+//! Password-encrypted messages use v6 SKESK packets with Argon2.
 
 use anyhow::{Context, Result, bail};
 use bytes::Bytes;
@@ -17,10 +18,10 @@ use pgp::{
     },
     packet::{
         ProtectedDataConfig, RevocationCode, Signature, SignatureConfig, SignatureType, Subpacket,
-        SubpacketData, SymEncryptedProtectedDataConfig,
+        SubpacketData, SymEncryptedProtectedDataConfig, SymKeyEncryptedSessionKey,
     },
     ser::Serialize,
-    types::{Duration, KeyDetails, KeyVersion, Password, SigningKey, Timestamp},
+    types::{Duration, KeyDetails, KeyVersion, Password, SigningKey, StringToKey, Timestamp},
 };
 use rand::rngs::OsRng;
 use smallvec::smallvec;
@@ -35,6 +36,12 @@ use crate::{
 /// The only symmetric cipher and AEAD mode pqp produces.
 pub const CIPHER: SymmetricKeyAlgorithm = SymmetricKeyAlgorithm::AES256;
 pub const AEAD: AeadAlgorithm = AeadAlgorithm::Ocb;
+
+/// Argon2 for message passwords, the second recommended option of RFC 9106
+/// (t=3, p=4, 2^16 KiB = 64 MiB), as for secret keys.
+const ARGON2_T: u8 = 3;
+const ARGON2_P: u8 = 4;
+const ARGON2_M_ENC: u8 = 16;
 
 /// Upper bound for decompressed plaintext (compression bombs).
 const MAX_DECOMPRESSED: u64 = 1 << 30;
@@ -626,15 +633,18 @@ pub fn recipients(keyring: &Keyring, queries: &[String]) -> Result<Vec<KeyEntry>
     Ok(out)
 }
 
+/// Encrypts to every recipient and, with `password`, also to a password
+/// (`-c`). Either one opens the message.
 pub fn encrypt(
     recipients: &[KeyEntry],
+    password: Option<&Password>,
     signer: Option<&KeyEntry>,
     data: Vec<u8>,
     armor: bool,
     unlock: &Unlock<'_>,
 ) -> Result<Vec<u8>> {
-    if recipients.is_empty() {
-        bail!("at least one recipient (-r) is required");
+    if recipients.is_empty() && password.is_none() {
+        bail!("at least one recipient (-r) or a password (-c) is required");
     }
     let now = util::now();
     let mut builder =
@@ -651,6 +661,12 @@ pub fn encrypt(
             .encrypt_to_key(OsRng, &subkey)
             .with_context(|| format!("encrypting to {}", recipient.describe()))?;
     }
+    if let Some(password) = password {
+        let s2k = StringToKey::new_argon2(OsRng, ARGON2_T, ARGON2_P, ARGON2_M_ENC);
+        builder
+            .encrypt_with_password(OsRng, s2k, password)
+            .context("encrypting with the password")?;
+    }
 
     if armor {
         Ok(builder
@@ -666,23 +682,44 @@ pub fn encrypt(
 
 pub struct Decrypted {
     pub plaintext: Vec<u8>,
-    pub key: KeyEntry,
+    /// `None` when the message was opened with its password.
+    pub key: Option<KeyEntry>,
     /// `None` when the message is not signed.
     pub signature: Option<Result<GoodSignature, SignatureProblem>>,
 }
 
-/// Refuse everything but SEIPDv2 with AES-256 addressed to public keys.
-fn check_container(message: &Message<'_>) -> Result<()> {
+/// Refuse everything but SEIPDv2 with AES-256, addressed to public keys or to
+/// passwords through v6 SKESK packets with a slow S2K. Returns whether the
+/// message can be opened with a password.
+fn check_container(message: &Message<'_>) -> Result<bool> {
     let Message::Encrypted { esk, edata, .. } = message else {
         bail!("input is not an encrypted OpenPGP message");
     };
-    if !esk
-        .iter()
-        .any(|esk| matches!(esk, Esk::PublicKeyEncryptedSessionKey(_)))
+    let mut has_password = false;
+    for esk in esk {
+        let Esk::SymKeyEncryptedSessionKey(skesk) = esk else {
+            continue;
+        };
+        let SymKeyEncryptedSessionKey::V6 {
+            sym_algorithm, s2k, ..
+        } = skesk
+        else {
+            bail!("refusing a password packet that is not v6 (RFC 9580 SKESK with AEAD)");
+        };
+        if *sym_algorithm != CIPHER {
+            bail!("refusing {sym_algorithm:?}: only AES-256 is accepted");
+        }
+        if matches!(s2k, StringToKey::Simple { .. } | StringToKey::Salted { .. }) {
+            bail!("refusing a fast password hash (S2K): only Argon2 or iterated S2K is accepted");
+        }
+        has_password = true;
+    }
+    if !has_password
+        && !esk
+            .iter()
+            .any(|esk| matches!(esk, Esk::PublicKeyEncryptedSessionKey(_)))
     {
-        bail!(
-            "message is not encrypted to a public key (password-only messages are not supported)"
-        );
+        bail!("message is not encrypted to a public key or to a password");
     }
     let pgp::composed::Edata::SymEncryptedProtectedData { reader } = edata else {
         bail!("refusing legacy encryption container (only RFC 9580 SEIPDv2 is accepted)");
@@ -692,7 +729,7 @@ fn check_container(message: &Message<'_>) -> Result<()> {
             if *sym_alg != CIPHER {
                 bail!("refusing {sym_alg:?}: only AES-256 is accepted");
             }
-            Ok(())
+            Ok(has_password)
         }
         _ => bail!("refusing SEIPDv1 (CFB/MDC): only authenticated SEIPDv2 (AEAD) is accepted"),
     }
@@ -705,7 +742,7 @@ pub fn decrypt(
     unlock: &Unlock<'_>,
 ) -> Result<Decrypted> {
     let probe = parse_message(ciphertext)?;
-    check_container(&probe)?;
+    let has_password = check_container(&probe)?;
     let addressed = |key: &KeyEntry| -> bool {
         let Message::Encrypted { esk, .. } = &probe else {
             return false;
@@ -735,6 +772,9 @@ pub fn decrypt(
     .filter(|key| addressed(key))
     .collect();
     if candidates.is_empty() {
+        if has_password {
+            return decrypt_with_password(keyring, ciphertext, unlock);
+        }
         bail!(
             "no secret key for this message in {}",
             keyring.home.display()
@@ -761,7 +801,7 @@ pub fn decrypt(
                 };
                 return Ok(Decrypted {
                     plaintext,
-                    key,
+                    key: Some(key),
                     signature,
                 });
             }
@@ -772,6 +812,28 @@ pub fn decrypt(
         "decryption failed (wrong passphrase?) — {}",
         last_error.unwrap_or_default()
     )
+}
+
+fn decrypt_with_password(
+    keyring: &Keyring,
+    ciphertext: &[u8],
+    unlock: &Unlock<'_>,
+) -> Result<Decrypted> {
+    let password = util::message_password(unlock.passphrase, unlock.can_prompt)?;
+    let message = parse_message(ciphertext)?
+        .decrypt_with_password(&password)
+        .map_err(|_| anyhow::anyhow!("decryption failed: wrong password"))?;
+    let (plaintext, message) = read_content(message)?;
+    let signature = if message.is_signed() {
+        Some(verify_message(keyring, &message)?)
+    } else {
+        None
+    };
+    Ok(Decrypted {
+        plaintext,
+        key: None,
+        signature,
+    })
 }
 
 fn parse_message(bytes: &[u8]) -> Result<Message<'_>> {
@@ -838,7 +900,48 @@ mod tests {
         );
         good.encrypt_to_key(OsRng, &subkey).unwrap();
         let good = good.to_vec(OsRng).unwrap();
-        check_container(&parse_message(&good).unwrap()).unwrap();
+        assert!(!check_container(&parse_message(&good).unwrap()).unwrap());
+    }
+
+    fn password_message(s2k: StringToKey) -> Vec<u8> {
+        let mut builder = MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v2(
+            OsRng,
+            CIPHER,
+            AEAD,
+            ChunkSize::default(),
+        );
+        builder
+            .encrypt_with_password(OsRng, s2k, &Password::from("pw"))
+            .unwrap();
+        builder.to_vec(OsRng).unwrap()
+    }
+
+    #[test]
+    fn password_messages_need_v6_skesk_and_a_slow_s2k() {
+        let argon2 = password_message(StringToKey::new_argon2(OsRng, 1, 1, 10));
+        assert!(check_container(&parse_message(&argon2).unwrap()).unwrap());
+        let message = parse_message(&argon2)
+            .unwrap()
+            .decrypt_with_password(&Password::from("pw"))
+            .unwrap();
+        assert_eq!(read_content(message).unwrap().0, b"x");
+
+        let salted = password_message(StringToKey::Salted {
+            hash_alg: pgp::crypto::hash::HashAlgorithm::Sha256,
+            salt: [7; 8],
+        });
+        let err = check_container(&parse_message(&salted).unwrap()).unwrap_err();
+        assert!(err.to_string().contains("fast password hash"), "{err}");
+
+        let mut v4 = MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v1(OsRng, CIPHER);
+        v4.encrypt_with_password(
+            StringToKey::new_argon2(OsRng, 1, 1, 10),
+            &Password::from("pw"),
+        )
+        .unwrap();
+        let v4 = v4.to_vec(OsRng).unwrap();
+        let err = check_container(&parse_message(&v4).unwrap()).unwrap_err();
+        assert!(err.to_string().contains("not v6"), "{err}");
     }
 
     #[test]

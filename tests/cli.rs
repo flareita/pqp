@@ -229,10 +229,10 @@ fn unsigned_and_unknown_signatures_are_reported() {
         "-r",
         "bob@example.com",
         "-o",
-        &carol.path("m.gpg"),
+        &carol.path("m.pqp"),
         &message,
     ]);
-    let ciphertext = bob.file("m.gpg", &fs::read(carol.path("m.gpg")).unwrap());
+    let ciphertext = bob.file("m.pqp", &fs::read(carol.path("m.pqp")).unwrap());
     bob.fails(
         &["-d", "-o", &bob.path("m.txt"), &ciphertext],
         2,
@@ -246,10 +246,10 @@ fn unsigned_and_unknown_signatures_are_reported() {
         "-r",
         "bob@example.com",
         "-o",
-        &alice.path("u.gpg"),
+        &alice.path("u.pqp"),
         &message,
     ]);
-    let ciphertext = bob.file("u.gpg", &fs::read(alice.path("u.gpg")).unwrap());
+    let ciphertext = bob.file("u.pqp", &fs::read(alice.path("u.pqp")).unwrap());
     let out = bob.ok(&["-d", "-o", &bob.path("u.txt"), &ciphertext]);
     assert!(String::from_utf8_lossy(&out.stderr).contains("not signed"));
 }
@@ -263,13 +263,13 @@ fn tampered_ciphertext_is_rejected() {
         "-r",
         "bob@example.com",
         "-o",
-        &alice.path("m.gpg"),
+        &alice.path("m.pqp"),
         &message,
     ]);
-    let mut ciphertext = fs::read(alice.path("m.gpg")).unwrap();
+    let mut ciphertext = fs::read(alice.path("m.pqp")).unwrap();
     let last = ciphertext.len() - 1;
     ciphertext[last] ^= 1; // the final AEAD tag
-    let tampered = bob.file("m.gpg", &ciphertext);
+    let tampered = bob.file("m.pqp", &ciphertext);
     let out = bob.run(&["-d", "-o", &bob.path("m.txt"), &tampered]);
     assert_eq!(out.status.code(), Some(2));
     assert!(
@@ -304,7 +304,7 @@ fn expired_keys_cannot_sign_or_receive_but_old_signatures_stay_good() {
             "-r",
             "bob@example.com",
             "-o",
-            &alice.path("x.gpg"),
+            &alice.path("x.pqp"),
             &message,
         ],
         2,
@@ -399,7 +399,7 @@ fn key_selection_is_strict() {
         "-r",
         "ed@example.com",
         "-o",
-        &env.path("m.gpg"),
+        &env.path("m.pqp"),
         &data,
     ]);
     // Short hex fragments are not accepted as key IDs.
@@ -411,7 +411,7 @@ fn key_selection_is_strict() {
         "-r",
         &fingerprint[..16],
         "-o",
-        &env.path("m2.gpg"),
+        &env.path("m2.pqp"),
         &data,
     ]);
 }
@@ -484,7 +484,7 @@ fn unsafe_home_directory_is_refused_not_chmodded() {
 fn removed_classical_options_are_rejected() {
     let env = Env::new();
     let data = env.file("m.txt", b"x");
-    for option in ["-c", "--symmetric", "--rfc4880", "--cipher-algo"] {
+    for option in ["--rfc4880", "--cipher-algo"] {
         let out = env.run(&[option, &data]);
         assert!(!out.status.success(), "{option} was accepted");
     }
@@ -500,4 +500,194 @@ fn version_reports_algorithms_and_aes_backend() {
     if cfg!(all(target_arch = "aarch64", target_os = "macos")) {
         assert!(out.contains("hardware"), "{out}");
     }
+}
+
+#[test]
+fn message_digests_follow_gnupg_print_md() {
+    let env = Env::new();
+    let file = env.file("abc.txt", b"abc");
+    // Same layout as gpg: the hash wraps before column 80, under the first group.
+    let output = env.ok(&["--print-md", "sha256", &file]);
+    let pad = " ".repeat(file.len() + 2);
+    assert_eq!(
+        String::from_utf8(output.stdout).unwrap(),
+        format!(
+            "{file}: BA7816BF 8F01CFEA 414140DE 5DAE2223 B00361A3 96177A9C\n\
+             {pad}B410FF61 F20015AD\n"
+        )
+    );
+    let output = env.ok(&["--print-md", "SHA256", "-"]);
+    assert!(output.stdout.starts_with(b"E3B0C442 98FC1C14"));
+
+    let output = env.ok(&["--print-mds", &file]);
+    let text = String::from_utf8(output.stdout).unwrap();
+    for label in [
+        "SHA256 = ",
+        "SHA384 = ",
+        "SHA512 = ",
+        "SHA3-256 = ",
+        "SHA3-384 = ",
+        "SHA3-512 = ",
+    ] {
+        assert!(text.contains(label), "missing {label}:\n{text}");
+    }
+    assert!(
+        !text.contains("SHA224") && !text.contains("SHA1 "),
+        "{text}"
+    );
+
+    env.fails(&["--print-md", "SHA1", &file], 2, "legacy");
+    env.fails(&["--print-md", "SHA224", &file], 2, "256-bit");
+    let output = env.run(&["--print-md", "SHA3-256", &file, &env.path("missing")]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        String::from_utf8(output.stdout)
+            .unwrap()
+            .contains("3A985DA7 4FE225B2")
+    );
+}
+
+#[test]
+fn hmac_uses_the_key_file_byte_for_byte() {
+    let env = Env::new();
+    let data = env.file("data.txt", b"Hi There");
+    let key = env.file("key.bin", &[0x0b; 20]);
+    let output = env.ok(&["--hmac", "SHA256", "--hmac-key-file", &key, &data]);
+    let text = String::from_utf8(output.stdout).unwrap();
+    assert!(
+        text.contains("B0344C61 D8DB3853 5CA8AFCE AF0BF12B"),
+        "{text}"
+    );
+    assert!(String::from_utf8_lossy(&output.stderr).contains("needs at least 32"));
+
+    let key = env.file("key3.bin", &(0u8..32).collect::<Vec<_>>());
+    let data = env.file("sample.txt", b"Sample message for keylen<blocklen");
+    let output = env.ok(&["--hmac", "SHA3-256", "--hmac-key-file", &key, &data]);
+    let text = String::from_utf8(output.stdout).unwrap();
+    assert!(
+        text.contains("4FE8E202 C4F058E8 DDDC23D8 C34E4673"),
+        "{text}"
+    );
+    assert!(output.stderr.is_empty());
+
+    env.fails(&["--hmac", "SHA256", &data], 2, "--hmac-key-file");
+    env.fails(
+        &["--hmac-key-file", &key, "--print-md", "SHA256", &data],
+        2,
+        "needs --hmac",
+    );
+    let empty = env.file("empty.bin", b"");
+    env.fails(
+        &["--hmac", "SHA256", "--hmac-key-file", &empty, &data],
+        2,
+        "empty",
+    );
+    env.fails(&["--hmac", "SHA256", "--hmac-key-file", "-"], 2, "stdin");
+}
+
+#[test]
+fn password_encryption_like_gpg_symmetric() {
+    let (alice, bob) = alice_and_bob();
+    let message = alice.file("secret.txt", b"quantum-safe with a password\n");
+
+    // -c alone: password only, GnuPG output name.
+    alice.ok(&["--passphrase", "correct horse", "-c", &message]);
+    let encrypted = fs::read(format!("{message}.pqp")).unwrap();
+    let copy = bob.file("secret.pqp", &encrypted);
+    let plain = bob.path("plain.txt");
+    let out = bob.ok(&["--passphrase", "correct horse", "-d", "-o", &plain, &copy]);
+    assert_eq!(fs::read(&plain).unwrap(), b"quantum-safe with a password\n");
+    assert!(String::from_utf8_lossy(&out.stderr).contains("message password"));
+    bob.fails(
+        &["--passphrase", "wrong", "-d", "-o", &bob.path("x"), &copy],
+        2,
+        "wrong password",
+    );
+    bob.fails(
+        &["-d", "-o", &bob.path("y"), &copy],
+        2,
+        "encrypted with a password",
+    );
+
+    // -c -s: signed by Alice (her key is unprotected, the password unlocks nothing else).
+    let signed = alice.path("signed.asc");
+    alice.ok(&[
+        "--passphrase",
+        "pw",
+        "-c",
+        "-s",
+        "-a",
+        "-o",
+        &signed,
+        &message,
+    ]);
+    let copy = bob.file("signed.asc", &fs::read(&signed).unwrap());
+    let out = bob.ok(&[
+        "--passphrase",
+        "pw",
+        "-d",
+        "-o",
+        &bob.path("signed.txt"),
+        &copy,
+    ]);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("Good signature from"));
+
+    // -c -e -r: Bob opens it with his key, anyone else with the password.
+    let both = alice.path("both.pqp");
+    alice.ok(&[
+        "--passphrase",
+        "pw",
+        "-c",
+        "-e",
+        "-r",
+        "bob@example.com",
+        "-o",
+        &both,
+        &message,
+    ]);
+    let copy = bob.file("both.pqp", &fs::read(&both).unwrap());
+    let out = bob.ok(&["-d", "-o", &bob.path("both-bob.txt"), &copy]);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("decrypted with"));
+    let stranger = Env::new();
+    let copy = stranger.file("both.pqp", &fs::read(&both).unwrap());
+    stranger.ok(&[
+        "--passphrase",
+        "pw",
+        "-d",
+        "-o",
+        &stranger.path("both.txt"),
+        &copy,
+    ]);
+    assert_eq!(
+        fs::read(stranger.path("both.txt")).unwrap(),
+        b"quantum-safe with a password\n"
+    );
+
+    alice.fails(
+        &["--passphrase", "", "-c", "-o", &alice.path("e"), &message],
+        2,
+        "empty",
+    );
+    alice.fails(
+        &["--passphrase", "pw", "-c", "-b", &message],
+        2,
+        "--detach-sign",
+    );
+    alice.fails(
+        &[
+            "--passphrase",
+            "pw",
+            "-c",
+            "-r",
+            "bob@example.com",
+            &message,
+        ],
+        2,
+        "needs --encrypt",
+    );
+    alice.fails(
+        &["-c", "-o", &alice.path("n"), &message],
+        2,
+        "needs a password",
+    );
 }

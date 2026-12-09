@@ -105,6 +105,47 @@ pub fn new_key_passphrase(given: Option<String>, can_prompt: bool) -> Result<Opt
     Ok((!first.is_empty()).then_some(first))
 }
 
+/// Password for a new password-encrypted message (`-c`). It is asked twice
+/// and it cannot be empty.
+pub fn new_message_password(given: Option<&str>, can_prompt: bool) -> Result<Password> {
+    let password = match given {
+        Some(password) => password.to_string(),
+        None => {
+            if !can_prompt {
+                bail!(
+                    "--symmetric needs a password: use --passphrase-file, PQP_PASSPHRASE \
+                     or --passphrase"
+                );
+            }
+            let first = rpassword::prompt_password("Password for the message: ")
+                .context("reading password")?;
+            let second =
+                rpassword::prompt_password("Repeat password: ").context("reading password")?;
+            if first != second {
+                bail!("passwords do not match");
+            }
+            first
+        }
+    };
+    if password.is_empty() {
+        bail!("the message password cannot be empty");
+    }
+    Ok(Password::from(password))
+}
+
+/// Password that opens an existing password-encrypted message.
+pub fn message_password(given: Option<&str>, can_prompt: bool) -> Result<Password> {
+    if let Some(password) = given {
+        return Ok(Password::from(password));
+    }
+    if !can_prompt {
+        bail!("the message is encrypted with a password: use --passphrase-file or PQP_PASSPHRASE");
+    }
+    let password =
+        rpassword::prompt_password("Password for the message: ").context("reading password")?;
+    Ok(Password::from(password))
+}
+
 /// Passphrase that unlocks existing secret key material.
 pub fn unlock_passphrase(
     given: Option<&str>,

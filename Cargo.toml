@@ -1,6 +1,6 @@
 [package]
 name = "pqp"
-version = "0.4.0"
+version = "0.8.0"
 edition = "2024"
 rust-version = "1.88"
 description = "pqp (post-quantum privacy): RFC 9980 post-quantum OpenPGP with a GPG-style command line"
@@ -19,9 +19,12 @@ bytes = "1"
 clap = { version = "4.5", features = ["derive", "env"] }
 cpufeatures = "0.3"
 dirs = "6.0"
+hmac = "0.12.1"
 pgp = { version = "0.21.1", features = ["pqc"] }
 rand = "0.8"
 rpassword = "7.4"
+sha2 = "0.10.9"
+sha3 = "0.10.9"
 smallvec = "1.15"
 
 [lints.rust]
