@@ -8,6 +8,7 @@ The script writes the binaries and their checksums to ``dist/`` using the
 same names as the published releases:
 
     dist/pqp-<version>-macos-arm64
+    dist/pqp-<version>-macos-x86_64
     dist/pqp-<version>-linux-arm64
     dist/pqp-<version>-linux-x86_64
     dist/pqp-<version>-windows-x86_64.exe
@@ -53,6 +54,7 @@ class Target:
 # The labels are the platform part of the release file names.
 TARGETS = (
     Target("macos-arm64", "aarch64-apple-darwin"),
+    Target("macos-x86_64", "x86_64-apple-darwin"),
     Target("linux-arm64", "aarch64-unknown-linux-musl"),
     Target("linux-x86_64", "x86_64-unknown-linux-musl"),
     Target("windows-x86_64", "x86_64-pc-windows-gnu", ".exe"),
