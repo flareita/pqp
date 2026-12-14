@@ -23,14 +23,14 @@ appendix, deduplicated by content. This file is generated from `Cargo.lock`
 | `base16ct` | 0.2.0 | Apache-2.0 OR MIT | L1, L12 |
 | `base64` | 0.22.1 | MIT OR Apache-2.0 | L13, L14 |
 | `base64ct` | 1.8.3 | Apache-2.0 OR MIT | L1, L15 |
-| `bitfields` | 1.0.3 | MIT | L16 |
-| `bitfields-impl` | 1.0.3 | MIT | L16 |
+| `bitfields` | 3.2.4 | MIT | L16 |
+| `bitfields-impl` | 3.2.4 | MIT | L16 |
 | `bitvec` | 1.1.1 | MIT | L17 |
 | `blake2` | 0.10.6 | MIT OR Apache-2.0 | L1, L18 |
 | `block-buffer` | 0.10.4 | MIT OR Apache-2.0 | L1, L19 |
 | `block-padding` | 0.3.3 | MIT OR Apache-2.0 | L1, L19 |
 | `blowfish` | 0.9.1 | MIT OR Apache-2.0 | L1, L20 |
-| `buffer-redux` | 1.1.0 | MIT OR Apache-2.0 | L21, L22 |
+| `buffer-redux` | 2.0.0 | MIT OR Apache-2.0 | L21, L22 |
 | `byteorder` | 1.5.1 | Unlicense OR MIT | L23, L24 |
 | `bytes` | 1.12.2 | MIT | L25 |
 | `bzip2` | 0.6.1 | MIT OR Apache-2.0 | L13, L26 |
@@ -47,159 +47,160 @@ appendix, deduplicated by content. This file is generated from `Cargo.lock`
 | `colorchoice` | 1.0.6 | MIT OR Apache-2.0 | L7, L8 |
 | `const-oid` | 0.9.6 | Apache-2.0 OR MIT | L1, L33 |
 | `convert_case` | 0.10.0 | MIT | L34 |
-| `cpufeatures` | 0.2.17 | MIT OR Apache-2.0 | L1, L36 |
+| `cpufeatures` | 0.2.17 | MIT OR Apache-2.0 | L1, L35 |
 | `cpufeatures` | 0.3.1 | MIT OR Apache-2.0 | L1, L36 |
-| `crc24` | 0.1.6 | MIT/Apache-2.0 | L16, L37 |
-| `crypto-bigint` | 0.5.5 | Apache-2.0 OR MIT | L1, L38 |
-| `crypto-common` | 0.1.7 | MIT OR Apache-2.0 | L1, L39 |
+| `crc` | 3.4.0 | MIT OR Apache-2.0 | L37, L38 |
+| `crc-catalog` | 2.5.0 | MIT OR Apache-2.0 | L39, L40 |
+| `crypto-bigint` | 0.5.5 | Apache-2.0 OR MIT | L1, L41 |
+| `crypto-common` | 0.1.7 | MIT OR Apache-2.0 | L1, L42 |
 | `ctr` | 0.9.2 | MIT OR Apache-2.0 | L1, L29 |
-| `curve25519-dalek` | 4.1.3 | BSD-3-Clause | L40 |
+| `curve25519-dalek` | 4.1.3 | BSD-3-Clause | L43 |
 | `curve25519-dalek-derive` | 0.1.1 | MIT/Apache-2.0 | L10, L13 |
-| `cx448` | 0.1.1 | BSD-3-Clause | L41 |
-| `darling` | 0.20.11 | MIT | L42 |
-| `darling_core` | 0.20.11 | MIT | L42 |
-| `darling_macro` | 0.20.11 | MIT | L42 |
+| `cx448` | 0.1.1 | BSD-3-Clause | L44 |
+| `darling` | 0.20.11 | MIT | L45 |
+| `darling_core` | 0.20.11 | MIT | L45 |
+| `darling_macro` | 0.20.11 | MIT | L45 |
 | `dbl` | 0.3.2 | MIT OR Apache-2.0 | L1, L19 |
-| `der` | 0.7.10 | Apache-2.0 OR MIT | L1, L43 |
-| `derive_builder` | 0.20.2 | MIT OR Apache-2.0 | L8, L44 |
-| `derive_builder_core` | 0.20.2 | MIT OR Apache-2.0 | L8, L44 |
-| `derive_builder_macro` | 0.20.2 | MIT OR Apache-2.0 | L8, L44 |
-| `derive_more` | 2.1.1 | MIT | L45 |
-| `derive_more-impl` | 2.1.1 | MIT | L45 |
-| `des` | 0.8.1 | MIT OR Apache-2.0 | L46, L47 |
+| `der` | 0.7.10 | Apache-2.0 OR MIT | L1, L46 |
+| `derive_builder` | 0.20.2 | MIT OR Apache-2.0 | L8, L47 |
+| `derive_builder_core` | 0.20.2 | MIT OR Apache-2.0 | L8, L47 |
+| `derive_builder_macro` | 0.20.2 | MIT OR Apache-2.0 | L8, L47 |
+| `derive_more` | 2.1.1 | MIT | L48 |
+| `derive_more-impl` | 2.1.1 | MIT | L48 |
+| `des` | 0.8.1 | MIT OR Apache-2.0 | L49, L50 |
 | `digest` | 0.10.7 | MIT OR Apache-2.0 | L1, L32 |
-| `dirs` | 6.0.0 | MIT OR Apache-2.0 | L48, L49 |
-| `dirs-sys` | 0.5.0 | MIT OR Apache-2.0 | L48, L49 |
-| `dsa` | 0.6.3 | Apache-2.0 OR MIT | L50, L51 |
-| `eax` | 0.5.0 | Apache-2.0 OR MIT | L1, L52 |
-| `ecdsa` | 0.16.9 | Apache-2.0 OR MIT | L50, L53 |
-| `ed25519` | 2.2.3 | Apache-2.0 OR MIT | L50, L51 |
-| `ed25519-dalek` | 2.2.0 | BSD-3-Clause | L54 |
-| `elliptic-curve` | 0.13.8 | Apache-2.0 OR MIT | L1, L55 |
-| `ff` | 0.13.1 | MIT/Apache-2.0 | L13, L56 |
-| `fiat-crypto` | 0.2.9 | MIT OR Apache-2.0 OR BSD-1-Clause | L57, L58, L59 |
-| `flate2` | 1.1.11 | MIT OR Apache-2.0 | L13, L60 |
-| `fnv` | 1.0.7 | Apache-2.0 / MIT | L13, L61 |
-| `funty` | 2.0.0 | MIT | L62 |
-| `generic-array` | 0.14.7 | MIT | L63 |
-| `getrandom` | 0.2.17 | MIT OR Apache-2.0 | L64, L65 |
-| `ghash` | 0.5.1 | Apache-2.0 OR MIT | L1, L66 |
+| `dirs` | 6.0.0 | MIT OR Apache-2.0 | L51, L52 |
+| `dirs-sys` | 0.5.0 | MIT OR Apache-2.0 | L51, L52 |
+| `dsa` | 0.6.3 | Apache-2.0 OR MIT | L53, L54 |
+| `eax` | 0.5.0 | Apache-2.0 OR MIT | L1, L55 |
+| `ecdsa` | 0.16.9 | Apache-2.0 OR MIT | L53, L56 |
+| `ed25519` | 2.2.3 | Apache-2.0 OR MIT | L53, L54 |
+| `ed25519-dalek` | 2.2.0 | BSD-3-Clause | L57 |
+| `elliptic-curve` | 0.13.8 | Apache-2.0 OR MIT | L1, L58 |
+| `ff` | 0.13.1 | MIT/Apache-2.0 | L13, L59 |
+| `fiat-crypto` | 0.2.9 | MIT OR Apache-2.0 OR BSD-1-Clause | L60, L61, L62 |
+| `flate2` | 1.1.11 | MIT OR Apache-2.0 | L13, L63 |
+| `fnv` | 1.0.7 | Apache-2.0 / MIT | L13, L64 |
+| `funty` | 2.0.0 | MIT | L65 |
+| `generic-array` | 0.14.7 | MIT | L66 |
+| `getrandom` | 0.2.17 | MIT OR Apache-2.0 | L67, L68 |
+| `getset` | 0.1.8 | MIT | L69 |
+| `ghash` | 0.5.1 | Apache-2.0 OR MIT | L1, L70 |
 | `group` | 0.13.0 | MIT/Apache-2.0 | L10, L13 |
-| `heck` | 0.5.0 | MIT OR Apache-2.0 | L13, L67 |
-| `hex` | 0.4.3 | MIT OR Apache-2.0 | L8, L68 |
-| `hkdf` | 0.12.4 | MIT OR Apache-2.0 | L1, L69 |
+| `heck` | 0.5.0 | MIT OR Apache-2.0 | L13, L71 |
+| `hex` | 0.4.3 | MIT OR Apache-2.0 | L8, L72 |
+| `hkdf` | 0.12.4 | MIT OR Apache-2.0 | L1, L73 |
 | `hmac` | 0.12.1 | MIT OR Apache-2.0 | L1, L32 |
-| `hybrid-array` | 0.2.3 | MIT OR Apache-2.0 | L1, L71 |
-| `hybrid-array` | 0.3.1 | MIT OR Apache-2.0 | L1, L71 |
-| `idea` | 0.5.1 | MIT OR Apache-2.0 | L1, L72 |
-| `ident_case` | 1.0.1 | MIT/Apache-2.0 | L73 |
-| `inout` | 0.1.4 | MIT OR Apache-2.0 | L1, L74 |
+| `hybrid-array` | 0.2.3 | MIT OR Apache-2.0 | L1, L74 |
+| `hybrid-array` | 0.3.1 | MIT OR Apache-2.0 | L1, L75 |
+| `idea` | 0.5.1 | MIT OR Apache-2.0 | L1, L76 |
+| `ident_case` | 1.0.1 | MIT/Apache-2.0 | L77 |
+| `inout` | 0.1.4 | MIT OR Apache-2.0 | L1, L78 |
 | `is_terminal_polyfill` | 1.70.2 | MIT OR Apache-2.0 | L7, L8 |
 | `itoa` | 1.0.19 | MIT OR Apache-2.0 | L9, L10 |
-| `k256` | 0.13.4 | Apache-2.0 OR MIT | L1, L75 |
-| `keccak` | 0.1.6 | Apache-2.0 OR MIT | L1, L53 |
-| `kem` | 0.3.0-pre.0 | Apache-2.0 OR MIT | L5, L76 |
+| `k256` | 0.13.4 | Apache-2.0 OR MIT | L1, L79 |
+| `keccak` | 0.1.6 | Apache-2.0 OR MIT | L1, L56 |
+| `kem` | 0.3.0-pre.0 | Apache-2.0 OR MIT | L5, L80 |
 | `lazy_static` | 1.5.1 | MIT OR Apache-2.0 | L10, L13 |
-| `libbz2-rs-sys` | 0.2.7 | bzip2-1.0.6 | L77 |
-| `libc` | 0.2.191 | MIT OR Apache-2.0 | L9, L78 |
-| `libm` | 0.2.16 | MIT | L79 |
-| `libredox` | 0.1.25 | MIT | L80 |
-| `log` | 0.4.35 | MIT OR Apache-2.0 | L13, L81 |
-| `md-5` | 0.10.6 | MIT OR Apache-2.0 | L1, L82 |
+| `libbz2-rs-sys` | 0.2.7 | bzip2-1.0.6 | L81 |
+| `libc` | 0.2.191 | MIT OR Apache-2.0 | L9, L82 |
+| `libm` | 0.2.16 | MIT | L83 |
+| `libredox` | 0.1.25 | MIT | L84 |
+| `log` | 0.4.35 | MIT OR Apache-2.0 | L13, L85 |
+| `md-5` | 0.10.6 | MIT OR Apache-2.0 | L1, L86 |
 | `memchr` | 2.8.3 | Unlicense OR MIT | L23, L24 |
-| `ml-dsa` | 0.0.4 | Apache-2.0 OR MIT | L83, L84 |
-| `ml-kem` | 0.2.3 | Apache-2.0 OR MIT | L1, L85 |
-| `nom` | 8.0.0 | MIT | L86 |
-| `num-bigint-dig` | 0.8.6 | MIT/Apache-2.0 | L13, L81 |
-| `num-integer` | 0.1.47 | MIT OR Apache-2.0 | L13, L81 |
-| `num-iter` | 0.1.46 | MIT OR Apache-2.0 | L13, L81 |
-| `num-traits` | 0.2.19 | MIT OR Apache-2.0 | L13, L81 |
-| `num_enum` | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | L9, L10, L87 |
-| `num_enum_derive` | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | L9, L10, L87 |
-| `ocb3` | 0.1.0 | Apache-2.0 OR MIT | L1, L88 |
+| `ml-dsa` | 0.0.4 | Apache-2.0 OR MIT | L87, L88 |
+| `ml-kem` | 0.2.3 | Apache-2.0 OR MIT | L1, L89 |
+| `nom` | 8.0.0 | MIT | L90 |
+| `num-bigint-dig` | 0.8.6 | MIT/Apache-2.0 | L13, L85 |
+| `num-integer` | 0.1.47 | MIT OR Apache-2.0 | L13, L85 |
+| `num-iter` | 0.1.46 | MIT OR Apache-2.0 | L13, L85 |
+| `num-traits` | 0.2.19 | MIT OR Apache-2.0 | L13, L85 |
+| `num_enum` | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | L9, L10, L91 |
+| `num_enum_derive` | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | L9, L10, L91 |
+| `ocb3` | 0.1.0 | Apache-2.0 OR MIT | L1, L92 |
 | `once_cell` | 1.21.4 | MIT OR Apache-2.0 | L10, L13 |
 | `once_cell_polyfill` | 1.70.2 | MIT OR Apache-2.0 | L7, L8 |
-| `opaque-debug` | 0.3.1 | MIT OR Apache-2.0 | L1, L89 |
-| `option-ext` | 0.2.0 | MPL-2.0 | L90 |
-| `p256` | 0.13.2 | Apache-2.0 OR MIT | L1, L91 |
-| `p384` | 0.13.1 | Apache-2.0 OR MIT | L1, L92 |
-| `p521` | 0.13.3 | Apache-2.0 OR MIT | L1, L55 |
-| `password-hash` | 0.5.0 | MIT OR Apache-2.0 | L1, L91 |
-| `pem-rfc7468` | 0.7.0 | Apache-2.0 OR MIT | L1, L38 |
-| `pgp` | 0.21.1 | MIT OR Apache-2.0 | L10, L13 |
-| `pkcs1` | 0.7.5 | Apache-2.0 OR MIT | L1, L93 |
-| `pkcs8` | 0.10.2 | Apache-2.0 OR MIT | L1, L43 |
-| `polyval` | 0.6.2 | Apache-2.0 OR MIT | L1, L94 |
-| `ppv-lite86` | 0.2.21 | MIT OR Apache-2.0 | L95, L96 |
-| `primeorder` | 0.13.6 | Apache-2.0 OR MIT | L1, L91 |
+| `opaque-debug` | 0.3.1 | MIT OR Apache-2.0 | L1, L93 |
+| `option-ext` | 0.2.0 | MPL-2.0 | L94 |
+| `p256` | 0.13.2 | Apache-2.0 OR MIT | L1, L95 |
+| `p384` | 0.13.1 | Apache-2.0 OR MIT | L1, L96 |
+| `p521` | 0.13.3 | Apache-2.0 OR MIT | L1, L58 |
+| `password-hash` | 0.5.0 | MIT OR Apache-2.0 | L1, L95 |
+| `pem-rfc7468` | 0.7.0 | Apache-2.0 OR MIT | L1, L41 |
+| `pgp` | 0.22.1 | MIT OR Apache-2.0 | L10, L13 |
+| `pkcs1` | 0.7.5 | Apache-2.0 OR MIT | L1, L97 |
+| `pkcs8` | 0.10.2 | Apache-2.0 OR MIT | L1, L46 |
+| `polyval` | 0.6.2 | Apache-2.0 OR MIT | L1, L98 |
+| `ppv-lite86` | 0.2.21 | MIT OR Apache-2.0 | L99, L100 |
+| `primeorder` | 0.13.6 | Apache-2.0 OR MIT | L1, L95 |
 | `proc-macro2` | 1.0.107 | MIT OR Apache-2.0 | L9, L10 |
 | `quote` | 1.0.47 | MIT OR Apache-2.0 | L9, L10 |
-| `radium` | 0.7.0 | MIT | L97 |
-| `rand` | 0.8.8 | MIT OR Apache-2.0 | L98, L99 |
-| `rand_chacha` | 0.3.1 | MIT OR Apache-2.0 | L64, L99 |
-| `rand_core` | 0.6.4 | MIT OR Apache-2.0 | L99, L100 |
-| `redox_users` | 0.5.3 | MIT | L101 |
-| `replace_with` | 0.1.8 | MIT OR Apache-2.0 | L10, L102 |
-| `rfc6979` | 0.4.0 | Apache-2.0 OR MIT | L50, L53 |
-| `ripemd` | 0.1.3 | MIT OR Apache-2.0 | L1, L39 |
-| `rpassword` | 7.5.5 | Apache-2.0 | L103 |
+| `radium` | 0.7.0 | MIT | L101 |
+| `rand` | 0.8.8 | MIT OR Apache-2.0 | L102, L103 |
+| `rand_chacha` | 0.3.1 | MIT OR Apache-2.0 | L67, L103 |
+| `rand_core` | 0.6.4 | MIT OR Apache-2.0 | L103, L104 |
+| `redox_users` | 0.5.3 | MIT | L105 |
+| `replace_with` | 0.1.8 | MIT OR Apache-2.0 | L10, L106 |
+| `rfc6979` | 0.4.0 | Apache-2.0 OR MIT | L53, L56 |
+| `ripemd` | 0.1.3 | MIT OR Apache-2.0 | L1, L42 |
+| `rpassword` | 7.5.5 | Apache-2.0 | L107 |
 | `rsa` | 0.9.10 | MIT OR Apache-2.0 | L10, L13 |
-| `rtoolbox` | 0.0.6 | Apache-2.0 | L103 |
+| `rtoolbox` | 0.0.6 | Apache-2.0 | L107 |
 | `rustversion` | 1.0.23 | MIT OR Apache-2.0 | L9, L10 |
-| `sec1` | 0.7.3 | Apache-2.0 OR MIT | L1, L104 |
-| `serde` | 1.0.229 | MIT OR Apache-2.0 | L9, L10 |
-| `serde_core` | 1.0.229 | MIT OR Apache-2.0 | L9, L10 |
-| `serde_derive` | 1.0.229 | MIT OR Apache-2.0 | L9, L10 |
-| `serde_json` | 1.0.154 | MIT OR Apache-2.0 | L9, L10 |
-| `serdect` | 0.2.0 | Apache-2.0 OR MIT | L105, L106 |
-| `serdect` | 0.3.0 | Apache-2.0 OR MIT | L105, L106 |
-| `sha1` | 0.10.7 | MIT OR Apache-2.0 | L1, L82 |
-| `sha1-checked` | 0.10.0 | MIT OR Apache-2.0 | L1, L107 |
-| `sha2` | 0.10.9 | MIT OR Apache-2.0 | L1, L82 |
-| `sha3` | 0.10.9 | MIT OR Apache-2.0 | L1, L108 |
-| `signature` | 2.2.0 | Apache-2.0 OR MIT | L1, L51 |
-| `slh-dsa` | 0.0.3 | Apache-2.0 OR MIT | L83, L109 |
-| `smallvec` | 1.16.6 | MIT OR Apache-2.0 | L13, L110 |
-| `snafu` | 0.9.2 | MIT OR Apache-2.0 | L111, L112 |
-| `snafu-derive` | 0.9.2 | MIT OR Apache-2.0 | L111, L112 |
-| `spin` | 0.9.9 | MIT | L113 |
-| `spki` | 0.7.3 | Apache-2.0 OR MIT | L1, L93 |
-| `strsim` | 0.11.1 | MIT | L114 |
-| `subtle` | 2.6.1 | BSD-3-Clause | L115 |
+| `sec1` | 0.7.3 | Apache-2.0 OR MIT | L1, L108 |
+| `serde` | 1.0.230 | MIT OR Apache-2.0 | L9, L10 |
+| `serde_core` | 1.0.230 | MIT OR Apache-2.0 | L9, L10 |
+| `serde_derive` | 1.0.230 | MIT OR Apache-2.0 | L9, L10 |
+| `serde_json` | 1.0.157 | MIT OR Apache-2.0 | L9, L10 |
+| `serdect` | 0.2.0 | Apache-2.0 OR MIT | L109, L110 |
+| `serdect` | 0.3.0 | Apache-2.0 OR MIT | L109, L110 |
+| `sha1` | 0.10.7 | MIT OR Apache-2.0 | L1, L86 |
+| `sha1-checked` | 0.10.0 | MIT OR Apache-2.0 | L1, L111 |
+| `sha2` | 0.10.9 | MIT OR Apache-2.0 | L1, L86 |
+| `sha3` | 0.10.9 | MIT OR Apache-2.0 | L1, L112 |
+| `signature` | 2.2.0 | Apache-2.0 OR MIT | L1, L54 |
+| `slh-dsa` | 0.0.3 | Apache-2.0 OR MIT | L87, L113 |
+| `smallvec` | 1.16.6 | MIT OR Apache-2.0 | L13, L114 |
+| `snafu` | 0.9.2 | MIT OR Apache-2.0 | L115, L116 |
+| `snafu-derive` | 0.9.2 | MIT OR Apache-2.0 | L115, L116 |
+| `spin` | 0.9.9 | MIT | L117 |
+| `spki` | 0.7.3 | Apache-2.0 OR MIT | L1, L97 |
+| `strsim` | 0.11.1 | MIT | L118 |
+| `strum` | 0.28.0 | MIT | L119 |
+| `strum_macros` | 0.28.0 | MIT | L119 |
+| `subtle` | 2.6.1 | BSD-3-Clause | L120 |
 | `syn` | 2.0.119 | MIT OR Apache-2.0 | L9, L10 |
 | `syn` | 3.0.10 | MIT OR Apache-2.0 | L9, L10 |
-| `tap` | 1.0.1 | MIT | L116 |
+| `tap` | 1.0.1 | MIT | L121 |
 | `thiserror` | 2.0.21 | MIT OR Apache-2.0 | L9, L10 |
 | `thiserror-impl` | 2.0.21 | MIT OR Apache-2.0 | L9, L10 |
-| `twofish` | 0.7.1 | MIT OR Apache-2.0 | L1, L117 |
-| `typenum` | 1.20.1 | MIT OR Apache-2.0 | L118, L119, L120 |
-| `unicode-ident` | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | L9, L10, L121 |
-| `unicode-segmentation` | 1.13.3 | MIT OR Apache-2.0 | L13, L67 |
-| `unicode-xid` | 0.2.6 | MIT OR Apache-2.0 | L13, L67 |
-| `universal-hash` | 0.5.1 | MIT OR Apache-2.0 | L1, L122 |
-| `utf8parse` | 0.2.2 | Apache-2.0 OR MIT | L9, L123 |
-| `wasi` | 0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | L10, L13, L124 |
-| `windows-link` | 0.101.0 | MIT OR Apache-2.0 | L125, L126 |
-| `windows-link` | 0.2.1 | MIT OR Apache-2.0 | L125, L126 |
-| `windows-sys` | 0.101.0 | MIT OR Apache-2.0 | L125, L126 |
-| `windows-sys` | 0.61.2 | MIT OR Apache-2.0 | L125, L126 |
+| `twofish` | 0.7.1 | MIT OR Apache-2.0 | L1, L122 |
+| `typenum` | 1.20.1 | MIT OR Apache-2.0 | L123, L124, L125 |
+| `unicode-ident` | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | L9, L10, L126 |
+| `unicode-segmentation` | 1.13.3 | MIT OR Apache-2.0 | L13, L71 |
+| `unicode-xid` | 0.2.6 | MIT OR Apache-2.0 | L13, L71 |
+| `universal-hash` | 0.5.1 | MIT OR Apache-2.0 | L1, L127 |
+| `utf8parse` | 0.2.2 | Apache-2.0 OR MIT | L9, L128 |
+| `wasi` | 0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | L10, L13, L129 |
+| `windows-link` | 0.101.0 | MIT OR Apache-2.0 | L130, L131 |
+| `windows-link` | 0.2.1 | MIT OR Apache-2.0 | L130, L131 |
+| `windows-sys` | 0.101.0 | MIT OR Apache-2.0 | L130, L131 |
+| `windows-sys` | 0.61.2 | MIT OR Apache-2.0 | L130, L131 |
 | `wyz` | 0.5.1 | MIT | L17 |
-| `x25519-dalek` | 2.0.1 | BSD-3-Clause | L127 |
-| `zerocopy` | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | L128, L129, L130 |
-| `zerocopy` | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | L128, L129, L130 |
-| `zerocopy-derive` | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | L128, L129, L130 |
-| `zerocopy-derive` | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | L128, L129, L130 |
-| `zeroize` | 1.9.2 | Apache-2.0 OR MIT | L105, L131 |
-| `zeroize_derive` | 1.5.0 | Apache-2.0 OR MIT | L105, L132 |
-| `zlib-rs` | 0.6.9 | Zlib | L133 |
+| `x25519-dalek` | 2.0.1 | BSD-3-Clause | L132 |
+| `zerocopy` | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | L133, L134, L135 |
+| `zerocopy` | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | L133, L134, L135 |
+| `zerocopy-derive` | 0.7.35 | BSD-2-Clause OR Apache-2.0 OR MIT | L133, L134, L135 |
+| `zerocopy-derive` | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | L133, L134, L135 |
+| `zeroize` | 1.9.2 | Apache-2.0 OR MIT | L109, L136 |
+| `zeroize_derive` | 1.5.0 | Apache-2.0 OR MIT | L109, L137 |
+| `zlib-rs` | 0.6.9 | Zlib | L138 |
 | `zmij` | 1.0.23 | MIT | L10 |
 
 Crates without a bundled license file; the license text is the
 canonical SPDX text for the declared expression:
 
-- `bitfields` 1.0.3: MIT
-- `bitfields-impl` 1.0.3: MIT
-- `crc24` 0.1.6: MIT/Apache-2.0
 - `cx448` 0.1.1: BSD-3-Clause
 
 ## License texts
@@ -1532,27 +1533,30 @@ DEALINGS IN THE SOFTWARE.
 
 ### L16
 
-Used by: `bitfields`, `bitfields-impl`, `crc24`
+Used by: `bitfields`, `bitfields-impl`
 
 ```
 MIT License
 
-Copyright (c) <year> <copyright holders>
+Copyright (c) 2024 Gregory Gaines
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
-following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all copies or substantial
-portions of the Software.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
-EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
-USE OR OTHER DEALINGS IN THE SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 ### L17
@@ -2262,7 +2266,7 @@ SOFTWARE.
 
 ### L35
 
-Used by: 
+Used by: `cpufeatures`
 
 ```
 Copyright (c) 2020-2025 The RustCrypto Project Developers
@@ -2326,68 +2330,196 @@ DEALINGS IN THE SOFTWARE.
 
 ### L37
 
-Used by: `crc24`
+Used by: `crc`
 
 ```
 Apache License
-Version 2.0, January 2004
-http://www.apache.org/licenses/
+                        Version 2.0 January 2004
+                     http://www.apache.org/licenses/
 
 TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 1. Definitions.
 
-"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+   "License" shall mean the terms and conditions for use, reproduction,
+   and distribution as defined by Sections 1 through 9 of this document.
 
-"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+   "Licensor" shall mean the copyright owner or entity authorized by
+   the copyright owner that is granting the License.
 
-"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+   "Legal Entity" shall mean the union of the acting entity and all
+   other entities that control, are controlled by, or are under common
+   control with that entity. For the purposes of this definition,
+   "control" means (i) the power, direct or indirect, to cause the
+   direction or management of such entity, whether by contract or
+   otherwise, or (ii) ownership of fifty percent (50%) or more of the
+   outstanding shares, or (iii) beneficial ownership of such entity.
 
-"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+   "You" (or "Your") shall mean an individual or Legal Entity
+   exercising permissions granted by this License.
 
-"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+   "Source" form shall mean the preferred form for making modifications,
+   including but not limited to software source code, documentation
+   source, and configuration files.
 
-"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+   "Object" form shall mean any form resulting from mechanical
+   transformation or translation of a Source form, including but
+   not limited to compiled object code, generated documentation,
+   and conversions to other media types.
 
-"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+   "Work" shall mean the work of authorship, whether in Source or
+   Object form, made available under the License, as indicated by a
+   copyright notice that is included in or attached to the work
+   (an example is provided in the Appendix below).
 
-"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+   "Derivative Works" shall mean any work, whether in Source or Object
+   form, that is based on (or derived from) the Work and for which the
+   editorial revisions, annotations, elaborations, or other modifications
+   represent, as a whole, an original work of authorship. For the purposes
+   of this License, Derivative Works shall not include works that remain
+   separable from, or merely link (or bind by name) to the interfaces of,
+   the Work and Derivative Works thereof.
 
-"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+   "Contribution" shall mean any work of authorship, including
+   the original version of the Work and any modifications or additions
+   to that Work or Derivative Works thereof, that is intentionally
+   submitted to Licensor for inclusion in the Work by the copyright owner
+   or by an individual or Legal Entity authorized to submit on behalf of
+   the copyright owner. For the purposes of this definition, "submitted"
+   means any form of electronic, verbal, or written communication sent
+   to the Licensor or its representatives, including but not limited to
+   communication on electronic mailing lists, source code control systems,
+   and issue tracking systems that are managed by, or on behalf of, the
+   Licensor for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by the copyright owner as "Not a Contribution."
 
-"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+   "Contributor" shall mean Licensor and any individual or Legal Entity
+   on behalf of whom a Contribution has been received by Licensor and
+   subsequently incorporated within the Work.
 
-2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+2. Grant of Copyright License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   copyright license to reproduce, prepare Derivative Works of,
+   publicly display, publicly perform, sublicense, and distribute the
+   Work and such Derivative Works in Source or Object form.
 
-3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+3. Grant of Patent License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable
+   by such Contributor that are necessarily infringed by their
+   Contribution(s) alone or by combination of their Contribution(s)
+   with the Work to which such Contribution(s) was submitted. If You
+   institute patent litigation against any entity (including a
+   cross-claim or counterclaim in a lawsuit) alleging that the Work
+   or a Contribution incorporated within the Work constitutes direct
+   or contributory patent infringement, then any patent licenses
+   granted to You under this License for that Work shall terminate
+   as of the date such litigation is filed.
 
-4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+4. Redistribution. You may reproduce and distribute copies of the
+   Work or Derivative Works thereof in any medium, with or without
+   modifications, and in Source or Object form, provided that You
+   meet the following conditions:
 
-     (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+   (a) You must give any other recipients of the Work or
+       Derivative Works a copy of this License; and
 
-     (b) You must cause any modified files to carry prominent notices stating that You changed the files; and
+   (b) You must cause any modified files to carry prominent notices
+       stating that You changed the files; and
 
-     (c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+   (c) You must retain, in the Source form of any Derivative Works
+       that You distribute, all copyright, patent, trademark, and
+       attribution notices from the Source form of the Work,
+       excluding those notices that do not pertain to any part of
+       the Derivative Works; and
 
-     (d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+   (d) If the Work includes a "NOTICE" text file as part of its
+       distribution, then any Derivative Works that You distribute must
+       include a readable copy of the attribution notices contained
+       within such NOTICE file, excluding those notices that do not
+       pertain to any part of the Derivative Works, in at least one
+       of the following places: within a NOTICE text file distributed
+       as part of the Derivative Works; within the Source form or
+       documentation, if provided along with the Derivative Works; or,
+       within a display generated by the Derivative Works, if and
+       wherever such third-party notices normally appear. The contents
+       of the NOTICE file are for informational purposes only and
+       do not modify the License. You may add Your own attribution
+       notices within Derivative Works that You distribute, alongside
+       or as an addendum to the NOTICE text from the Work, provided
+       that such additional attribution notices cannot be construed
+       as modifying the License.
 
-     You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+   You may add Your own copyright statement to Your modifications and
+   may provide additional or different license terms and conditions
+   for use, reproduction, or distribution of Your modifications, or
+   for any such Derivative Works as a whole, provided Your use,
+   reproduction, and distribution of the Work otherwise complies with
+   the conditions stated in this License.
 
-5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+5. Submission of Contributions. Unless You explicitly state otherwise,
+   any Contribution intentionally submitted for inclusion in the Work
+   by You to the Licensor shall be under the terms and conditions of
+   this License, without any additional terms or conditions.
+   Notwithstanding the above, nothing herein shall supersede or modify
+   the terms of any separate license agreement you may have executed
+   with Licensor regarding such Contributions.
 
-6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+6. Trademarks. This License does not grant permission to use the trade
+   names, trademarks, service marks, or product names of the Licensor,
+   except as required for reasonable and customary use in describing the
+   origin of the Work and reproducing the content of the NOTICE file.
 
-7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+7. Disclaimer of Warranty. Unless required by applicable law or
+   agreed to in writing, Licensor provides the Work (and each
+   Contributor provides its Contributions) on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+   implied, including, without limitation, any warranties or conditions
+   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+   PARTICULAR PURPOSE. You are solely responsible for determining the
+   appropriateness of using or redistributing the Work and assume any
+   risks associated with Your exercise of permissions under this License.
 
-8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+8. Limitation of Liability. In no event and under no legal theory,
+   whether in tort (including negligence), contract, or otherwise,
+   unless required by applicable law (such as deliberate and grossly
+   negligent acts) or agreed to in writing, shall any Contributor be
+   liable to You for damages, including any direct, indirect, special,
+   incidental, or consequential damages of any character arising as a
+   result of this License or out of the use or inability to use the
+   Work (including but not limited to damages for loss of goodwill,
+   work stoppage, computer failure or malfunction, or any and all
+   other commercial damages or losses), even if such Contributor
+   has been advised of the possibility of such damages.
 
-9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+9. Accepting Warranty or Additional Liability. While redistributing
+   the Work or Derivative Works thereof, You may choose to offer,
+   and charge a fee for, acceptance of support, warranty, indemnity,
+   or other liability obligations and/or rights consistent with this
+   License. However, in accepting such obligations, You may act only
+   on Your own behalf and on Your sole responsibility, not on behalf
+   of any other Contributor, and only if You agree to indemnify,
+   defend, and hold each Contributor harmless for any liability
+   incurred by, or claims asserted against, such Contributor by reason
+   of your accepting any such warranty or additional liability.
 
 END OF TERMS AND CONDITIONS
 
 APPENDIX: How to apply the Apache License to your work.
 
-To apply the Apache License to your work, attach the following boilerplate notice, with the fields enclosed by brackets "[]" replaced with your own identifying information. (Don't include the brackets!)  The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same "printed page" as the copyright notice for easier identification within third-party archives.
+   To apply the Apache License to your work, attach the following
+   boilerplate notice, with the fields enclosed by brackets "[]"
+   replaced with your own identifying information. (Don't include
+   the brackets!)  The text should be enclosed in the appropriate
+   comment syntax for the file format. We also recommend that a
+   file or class name and description of purpose be included on the
+   same "printed page" as the copyright notice for easier
+   identification within third-party archives.
 
 Copyright [yyyy] [name of copyright owner]
 
@@ -2395,7 +2527,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-http://www.apache.org/licenses/LICENSE-2.0
+	http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -2405,6 +2537,270 @@ limitations under the License.
 ```
 
 ### L38
+
+Used by: `crc`
+
+```
+MIT License
+
+Copyright (c) 2017 crc-rs Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### L39
+
+Used by: `crc-catalog`
+
+```
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2019 Akhil Velagapudi
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```
+
+### L40
+
+Used by: `crc-catalog`
+
+```
+MIT License
+
+Copyright (c) 2019 Akhil Velagapudi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### L41
 
 Used by: `crypto-bigint`, `pem-rfc7468`
 
@@ -2436,7 +2832,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L39
+### L42
 
 Used by: `crypto-common`, `ripemd`
 
@@ -2468,7 +2864,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L40
+### L43
 
 Used by: `curve25519-dalek`
 
@@ -2540,7 +2936,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L41
+### L44
 
 Used by: `cx448`
 
@@ -2558,7 +2954,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L42
+### L45
 
 Used by: `darling`, `darling_core`, `darling_macro`
 
@@ -2586,7 +2982,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L43
+### L46
 
 Used by: `der`, `pkcs8`
 
@@ -2618,7 +3014,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L44
+### L47
 
 Used by: `derive_builder`, `derive_builder_core`, `derive_builder_macro`
 
@@ -2646,7 +3042,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L45
+### L48
 
 Used by: `derive_more`, `derive_more-impl`
 
@@ -2674,7 +3070,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L46
+### L49
 
 Used by: `des`
 
@@ -2882,7 +3278,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L47
+### L50
 
 Used by: `des`
 
@@ -2914,7 +3310,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L48
+### L51
 
 Used by: `dirs`, `dirs-sys`
 
@@ -3095,7 +3491,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
    of your accepting any such warranty or additional liability.
 ```
 
-### L49
+### L52
 
 Used by: `dirs`, `dirs-sys`
 
@@ -3121,7 +3517,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L50
+### L53
 
 Used by: `dsa`, `ecdsa`, `ed25519`, `rfc6979`
 
@@ -3329,7 +3725,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L51
+### L54
 
 Used by: `dsa`, `ed25519`, `signature`
 
@@ -3361,7 +3757,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L52
+### L55
 
 Used by: `eax`
 
@@ -3393,7 +3789,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L53
+### L56
 
 Used by: `ecdsa`, `keccak`, `rfc6979`
 
@@ -3425,7 +3821,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L54
+### L57
 
 Used by: `ed25519-dalek`
 
@@ -3460,7 +3856,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L55
+### L58
 
 Used by: `elliptic-curve`, `p521`
 
@@ -3492,7 +3888,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L56
+### L59
 
 Used by: `ff`
 
@@ -3520,7 +3916,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### L57
+### L60
 
 Used by: `fiat-crypto`
 
@@ -3542,7 +3938,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L58
+### L61
 
 Used by: `fiat-crypto`
 
@@ -3572,7 +3968,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L59
+### L62
 
 Used by: `fiat-crypto`
 
@@ -3600,7 +3996,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L60
+### L63
 
 Used by: `flate2`
 
@@ -3632,7 +4028,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L61
+### L64
 
 Used by: `fnv`
 
@@ -3664,7 +4060,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L62
+### L65
 
 Used by: `funty`
 
@@ -3692,7 +4088,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L63
+### L66
 
 Used by: `generic-array`
 
@@ -3720,7 +4116,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L64
+### L67
 
 Used by: `getrandom`, `rand_chacha`
 
@@ -3928,7 +4324,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L65
+### L68
 
 Used by: `getrandom`
 
@@ -3961,7 +4357,35 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L66
+### L69
+
+Used by: `getset`
+
+```
+MIT License
+
+Copyright (c) [year] [fullname]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### L70
 
 Used by: `ghash`
 
@@ -3993,7 +4417,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L67
+### L71
 
 Used by: `heck`, `unicode-segmentation`, `unicode-xid`
 
@@ -4025,7 +4449,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L68
+### L72
 
 Used by: `hex`
 
@@ -4052,7 +4476,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L69
+### L73
 
 Used by: `hkdf`
 
@@ -4085,9 +4509,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L70
+### L74
 
-Used by: 
+Used by: `hybrid-array`
 
 ```
 Copyright (c) 2022-2024 The RustCrypto Project Developers
@@ -4117,7 +4541,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L71
+### L75
 
 Used by: `hybrid-array`
 
@@ -4149,7 +4573,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L72
+### L76
 
 Used by: `idea`
 
@@ -4181,7 +4605,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L73
+### L77
 
 Used by: `ident_case`
 
@@ -4207,7 +4631,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L74
+### L78
 
 Used by: `inout`
 
@@ -4240,7 +4664,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L75
+### L79
 
 Used by: `k256`
 
@@ -4272,7 +4696,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L76
+### L80
 
 Used by: `kem`
 
@@ -4292,7 +4716,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L77
+### L81
 
 Used by: `libbz2-rs-sys`
 
@@ -4346,7 +4770,7 @@ bzip2/libbzip2 version 1.1.0 of 6 September 2010
 --------------------------------------------------------------------------
 ```
 
-### L78
+### L82
 
 Used by: `libc`
 
@@ -4378,7 +4802,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L79
+### L83
 
 Used by: `libm`
 
@@ -4643,7 +5067,7 @@ have been licensed under extremely permissive terms.
 Copyright notices are retained in src/* files where relevant.
 ```
 
-### L80
+### L84
 
 Used by: `libredox`
 
@@ -4671,7 +5095,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L81
+### L85
 
 Used by: `log`, `num-bigint-dig`, `num-integer`, `num-iter`, `num-traits`
 
@@ -4703,7 +5127,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L82
+### L86
 
 Used by: `md-5`, `sha1`, `sha2`
 
@@ -4737,7 +5161,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L83
+### L87
 
 Used by: `ml-dsa`, `slh-dsa`
 
@@ -4945,7 +5369,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L84
+### L88
 
 Used by: `ml-dsa`
 
@@ -4977,7 +5401,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L85
+### L89
 
 Used by: `ml-kem`
 
@@ -5003,7 +5427,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L86
+### L90
 
 Used by: `nom`
 
@@ -5030,7 +5454,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### L87
+### L91
 
 Used by: `num_enum`, `num_enum_derive`
 
@@ -5064,7 +5488,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L88
+### L92
 
 Used by: `ocb3`
 
@@ -5096,7 +5520,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L89
+### L93
 
 Used by: `opaque-debug`
 
@@ -5128,7 +5552,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L90
+### L94
 
 Used by: `option-ext`
 
@@ -5508,7 +5932,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-### L91
+### L95
 
 Used by: `p256`, `password-hash`, `primeorder`
 
@@ -5540,7 +5964,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L92
+### L96
 
 Used by: `p384`
 
@@ -5572,7 +5996,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L93
+### L97
 
 Used by: `pkcs1`, `spki`
 
@@ -5604,7 +6028,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L94
+### L98
 
 Used by: `polyval`
 
@@ -5636,7 +6060,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L95
+### L99
 
 Used by: `ppv-lite86`
 
@@ -5844,7 +6268,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L96
+### L100
 
 Used by: `ppv-lite86`
 
@@ -5876,7 +6300,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L97
+### L101
 
 Used by: `radium`
 
@@ -5904,7 +6328,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L98
+### L102
 
 Used by: `rand`
 
@@ -6087,7 +6511,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### L99
+### L103
 
 Used by: `rand`, `rand_chacha`, `rand_core`
 
@@ -6120,7 +6544,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L100
+### L104
 
 Used by: `rand_core`
 
@@ -6314,7 +6738,7 @@ APPENDIX: How to apply the Apache License to your work.
    identification within third-party archives.
 ```
 
-### L101
+### L105
 
 Used by: `redox_users`
 
@@ -6342,7 +6766,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L102
+### L106
 
 Used by: `replace_with`
 
@@ -6550,7 +6974,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L103
+### L107
 
 Used by: `rpassword`, `rtoolbox`
 
@@ -6733,7 +7157,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 ```
 
-### L104
+### L108
 
 Used by: `sec1`
 
@@ -6765,7 +7189,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L105
+### L109
 
 Used by: `serdect`, `zeroize`, `zeroize_derive`
 
@@ -6973,7 +7397,7 @@ Apache License
    limitations under the License.
 ```
 
-### L106
+### L110
 
 Used by: `serdect`
 
@@ -7001,7 +7425,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L107
+### L111
 
 Used by: `sha1-checked`
 
@@ -7033,7 +7457,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L108
+### L112
 
 Used by: `sha3`
 
@@ -7068,7 +7492,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L109
+### L113
 
 Used by: `slh-dsa`
 
@@ -7100,7 +7524,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L110
+### L114
 
 Used by: `smallvec`
 
@@ -7132,7 +7556,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L111
+### L115
 
 Used by: `snafu`, `snafu-derive`
 
@@ -7340,7 +7764,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L112
+### L116
 
 Used by: `snafu`, `snafu-derive`
 
@@ -7372,7 +7796,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L113
+### L117
 
 Used by: `spin`
 
@@ -7400,7 +7824,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L114
+### L118
 
 Used by: `strsim`
 
@@ -7430,7 +7854,35 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L115
+### L119
+
+Used by: `strum`, `strum_macros`
+
+```
+MIT License
+
+Copyright (c) 2019 Peter Glotfelty
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### L120
 
 Used by: `subtle`
 
@@ -7466,7 +7918,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L116
+### L121
 
 Used by: `tap`
 
@@ -7494,7 +7946,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L117
+### L122
 
 Used by: `twofish`
 
@@ -7526,7 +7978,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L118
+### L123
 
 Used by: `typenum`
 
@@ -7534,7 +7986,7 @@ Used by: `typenum`
 MIT OR Apache-2.0
 ```
 
-### L119
+### L124
 
 Used by: `typenum`
 
@@ -7742,7 +8194,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### L120
+### L125
 
 Used by: `typenum`
 
@@ -7770,7 +8222,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L121
+### L126
 
 Used by: `unicode-ident`
 
@@ -7816,7 +8268,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-### L122
+### L127
 
 Used by: `universal-hash`
 
@@ -7848,7 +8300,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L123
+### L128
 
 Used by: `utf8parse`
 
@@ -7880,7 +8332,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L124
+### L129
 
 Used by: `wasi`
 
@@ -8105,7 +8557,7 @@ the License, but only in their entirety and only with respect to the Combined
 Software.
 ```
 
-### L125
+### L130
 
 Used by: `windows-link`, `windows-sys`
 
@@ -8313,7 +8765,7 @@ Apache License
    limitations under the License.
 ```
 
-### L126
+### L131
 
 Used by: `windows-link`, `windows-sys`
 
@@ -8341,7 +8793,7 @@ MIT License
     SOFTWARE
 ```
 
-### L127
+### L132
 
 Used by: `x25519-dalek`
 
@@ -8377,7 +8829,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L128
+### L133
 
 Used by: `zerocopy`, `zerocopy-derive`
 
@@ -8585,7 +9037,7 @@ Apache License
    limitations under the License.
 ```
 
-### L129
+### L134
 
 Used by: `zerocopy`, `zerocopy-derive`
 
@@ -8616,7 +9068,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L130
+### L135
 
 Used by: `zerocopy`, `zerocopy-derive`
 
@@ -8648,7 +9100,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L131
+### L136
 
 Used by: `zeroize`
 
@@ -8680,7 +9132,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L132
+### L137
 
 Used by: `zeroize_derive`
 
@@ -8712,7 +9164,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### L133
+### L138
 
 Used by: `zlib-rs`
 

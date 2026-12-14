@@ -238,7 +238,7 @@ Crypto Extensions. On x86-64 it uses AES-NI. Both are detected at runtime.
 
 ## Security notes
 
-* This is a small tool built on [rPGP](https://crates.io/crates/pgp) 0.21 with
+* This is a small tool built on [rPGP](https://crates.io/crates/pgp) 0.22 with
   the `pqc` feature (`ml-dsa 0.0.4`, `ml-kem 0.2.3`, `slh-dsa 0.0.3`). None of
   these has an independent audit.
 * There is no web of trust. Whoever controls your keyring decides who

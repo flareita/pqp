@@ -140,8 +140,7 @@ pub fn expiry(cert: &SignedPublicKey, now: u32) -> Result<Option<u32>> {
         .context("certificate has no valid direct-key self-signature")?;
     Ok(sig
         .key_expiration_time()
-        .map(|duration| duration.as_secs())
-        .filter(|secs| *secs > 0)
+        .and_then(|duration| duration.as_secs())
         .map(|secs| cert.primary_key.created_at().as_secs().saturating_add(secs)))
 }
 
@@ -188,8 +187,7 @@ pub fn encryption_subkey(cert: &SignedPublicKey, now: u32) -> Result<SignedPubli
             let flags = binding.key_flags();
             let expired = binding
                 .key_expiration_time()
-                .map(|duration| duration.as_secs())
-                .filter(|secs| *secs > 0)
+                .and_then(|duration| duration.as_secs())
                 .is_some_and(|secs| subkey.key.created_at().as_secs().saturating_add(secs) <= now);
             (flags.encrypt_comms() || flags.encrypt_storage()) && !expired
         })

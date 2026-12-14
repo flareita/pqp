@@ -21,11 +21,13 @@ use pgp::{
         SubpacketData, SymEncryptedProtectedDataConfig, SymKeyEncryptedSessionKey,
     },
     ser::Serialize,
-    types::{Duration, KeyDetails, KeyVersion, Password, SigningKey, StringToKey, Timestamp},
+    types::{
+        ExpirationDuration, KeyDetails, KeyVersion, Password, SigningKey, StringToKey, Timestamp,
+    },
 };
 use rand::rngs::OsRng;
 use smallvec::smallvec;
-use std::{io::Read, path::PathBuf};
+use std::{io::Read, num::NonZeroU32, path::PathBuf};
 
 use crate::{
     keyring::{self, KeyEntry, KeyStatus, Keyring},
@@ -198,7 +200,10 @@ fn set_expiration(
         config
             .hashed_subpackets
             .push(Subpacket::regular(SubpacketData::KeyExpirationTime(
-                Duration::from_secs(at - created),
+                ExpirationDuration::from_secs(
+                    NonZeroU32::new(at - created)
+                        .context("expiry must be after the key creation time")?,
+                ),
             ))?);
     }
     let signature = config
@@ -472,8 +477,9 @@ fn check_signature(
             util::format_date(created)
         ));
     }
-    if let Some(duration) = signature.signature_expiration_time().map(|d| d.as_secs())
-        && duration > 0
+    if let Some(duration) = signature
+        .signature_expiration_time()
+        .and_then(|d| d.as_secs())
         && created.saturating_add(duration) <= now
     {
         return bad(format!(
@@ -572,7 +578,9 @@ fn verify_message(
         }
     }
     let signature = match message {
-        Message::Signed { reader, .. } => reader.signature(0),
+        Message::Signed { reader, .. } => reader
+            .signature(0)
+            .context("reading the message signature")?,
         _ => None,
     };
     Ok(Err(match signature {
