@@ -25,7 +25,6 @@ use pgp::{
         ExpirationDuration, KeyDetails, KeyVersion, Password, SigningKey, StringToKey, Timestamp,
     },
 };
-use rand::rngs::OsRng;
 use smallvec::smallvec;
 use std::{io::Read, num::NonZeroU32, path::PathBuf};
 
@@ -120,7 +119,7 @@ pub fn keygen(
         .context("building secret key parameters")?;
 
     let mut secret = params
-        .generate(OsRng)
+        .generate(&mut rand::rng())
         .context("generating post-quantum key")?;
     let password = passphrase
         .map(Password::from)
@@ -172,7 +171,7 @@ fn set_expiration(
     let template = current.config().context("unsupported self-signature")?;
 
     let mut config = SignatureConfig::v6(
-        OsRng,
+        &mut rand::rng(),
         SignatureType::Key,
         primary.algorithm(),
         primary.hash_alg(),
@@ -245,7 +244,7 @@ fn revocation_signature(
 ) -> Result<Signature> {
     let primary = &secret.primary_key;
     let mut config = SignatureConfig::v6(
-        OsRng,
+        &mut rand::rng(),
         SignatureType::KeyRevocation,
         primary.algorithm(),
         primary.hash_alg(),
@@ -382,9 +381,9 @@ pub fn sign(
 
     if detach {
         let signature = if text {
-            DetachedSignature::sign_text_data(OsRng, key, &password, hash, &data[..])
+            DetachedSignature::sign_text_data(&mut rand::rng(), key, &password, hash, &data[..])
         } else {
-            DetachedSignature::sign_binary_data(OsRng, key, &password, hash, &data[..])
+            DetachedSignature::sign_binary_data(&mut rand::rng(), key, &password, hash, &data[..])
         }
         .context("creating signature (wrong passphrase?)")?;
         if armor {
@@ -407,12 +406,12 @@ pub fn sign(
         builder.sign(key, password, hash);
         if armor {
             Ok(builder
-                .to_armored_string(OsRng, Default::default())
+                .to_armored_string(&mut rand::rng(), Default::default())
                 .context("creating signed message (wrong passphrase?)")?
                 .into_bytes())
         } else {
             builder
-                .to_vec(OsRng)
+                .to_vec(&mut rand::rng())
                 .context("creating signed message (wrong passphrase?)")
         }
     }
@@ -655,8 +654,12 @@ pub fn encrypt(
         bail!("at least one recipient (-r) or a password (-c) is required");
     }
     let now = util::now();
-    let mut builder =
-        MessageBuilder::from_bytes("", data).seipd_v2(OsRng, CIPHER, AEAD, ChunkSize::default());
+    let mut builder = MessageBuilder::from_bytes("", data).seipd_v2(
+        &mut rand::rng(),
+        CIPHER,
+        AEAD,
+        ChunkSize::default(),
+    );
 
     if let Some(signer) = signer {
         let secret = signer.secret_key()?;
@@ -666,24 +669,24 @@ pub fn encrypt(
     for recipient in recipients {
         let subkey = keyring::encryption_subkey(&recipient.cert, now)?;
         builder
-            .encrypt_to_key(OsRng, &subkey)
+            .encrypt_to_key(&mut rand::rng(), &subkey)
             .with_context(|| format!("encrypting to {}", recipient.describe()))?;
     }
     if let Some(password) = password {
-        let s2k = StringToKey::new_argon2(OsRng, ARGON2_T, ARGON2_P, ARGON2_M_ENC);
+        let s2k = StringToKey::new_argon2(&mut rand::rng(), ARGON2_T, ARGON2_P, ARGON2_M_ENC);
         builder
-            .encrypt_with_password(OsRng, s2k, password)
+            .encrypt_with_password(&mut rand::rng(), s2k, password)
             .context("encrypting with the password")?;
     }
 
     if armor {
         Ok(builder
-            .to_armored_string(OsRng, Default::default())
+            .to_armored_string(&mut rand::rng(), Default::default())
             .context("creating encrypted message (wrong passphrase?)")?
             .into_bytes())
     } else {
         builder
-            .to_vec(OsRng)
+            .to_vec(&mut rand::rng())
             .context("creating encrypted message (wrong passphrase?)")
     }
 }
@@ -874,7 +877,7 @@ mod tests {
             .subkey(subkey)
             .build()
             .unwrap()
-            .generate(OsRng)
+            .generate(&mut rand::rng())
             .unwrap()
     }
 
@@ -883,50 +886,51 @@ mod tests {
         let cert = pq_key().to_public_key();
         let subkey = keyring::encryption_subkey(&cert, util::now()).unwrap();
 
-        let mut v1 = MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v1(OsRng, CIPHER);
-        v1.encrypt_to_key(OsRng, &subkey).unwrap();
-        let v1 = v1.to_vec(OsRng).unwrap();
+        let mut v1 =
+            MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v1(&mut rand::rng(), CIPHER);
+        v1.encrypt_to_key(&mut rand::rng(), &subkey).unwrap();
+        let v1 = v1.to_vec(&mut rand::rng()).unwrap();
         let err = check_container(&parse_message(&v1).unwrap()).unwrap_err();
         assert!(err.to_string().contains("SEIPDv1"), "{err}");
 
         let mut aes128 = MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v2(
-            OsRng,
+            &mut rand::rng(),
             SymmetricKeyAlgorithm::AES128,
             AEAD,
             ChunkSize::default(),
         );
-        aes128.encrypt_to_key(OsRng, &subkey).unwrap();
-        let aes128 = aes128.to_vec(OsRng).unwrap();
+        aes128.encrypt_to_key(&mut rand::rng(), &subkey).unwrap();
+        let aes128 = aes128.to_vec(&mut rand::rng()).unwrap();
         let err = check_container(&parse_message(&aes128).unwrap()).unwrap_err();
         assert!(err.to_string().contains("AES-256"), "{err}");
 
         let mut good = MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v2(
-            OsRng,
+            &mut rand::rng(),
             CIPHER,
             AEAD,
             ChunkSize::default(),
         );
-        good.encrypt_to_key(OsRng, &subkey).unwrap();
-        let good = good.to_vec(OsRng).unwrap();
+        good.encrypt_to_key(&mut rand::rng(), &subkey).unwrap();
+        let good = good.to_vec(&mut rand::rng()).unwrap();
         assert!(!check_container(&parse_message(&good).unwrap()).unwrap());
     }
 
     fn password_message(s2k: StringToKey) -> Vec<u8> {
         let mut builder = MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v2(
-            OsRng,
+            &mut rand::rng(),
             CIPHER,
             AEAD,
             ChunkSize::default(),
         );
         builder
-            .encrypt_with_password(OsRng, s2k, &Password::from("pw"))
+            .encrypt_with_password(&mut rand::rng(), s2k, &Password::from("pw"))
             .unwrap();
-        builder.to_vec(OsRng).unwrap()
+        builder.to_vec(&mut rand::rng()).unwrap()
     }
 
     #[test]
     fn password_messages_need_v6_skesk_and_a_slow_s2k() {
-        let argon2 = password_message(StringToKey::new_argon2(OsRng, 1, 1, 10));
+        let argon2 = password_message(StringToKey::new_argon2(&mut rand::rng(), 1, 1, 10));
         assert!(check_container(&parse_message(&argon2).unwrap()).unwrap());
         let message = parse_message(&argon2)
             .unwrap()
@@ -941,13 +945,14 @@ mod tests {
         let err = check_container(&parse_message(&salted).unwrap()).unwrap_err();
         assert!(err.to_string().contains("fast password hash"), "{err}");
 
-        let mut v4 = MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v1(OsRng, CIPHER);
+        let mut v4 =
+            MessageBuilder::from_bytes("", b"x".to_vec()).seipd_v1(&mut rand::rng(), CIPHER);
         v4.encrypt_with_password(
-            StringToKey::new_argon2(OsRng, 1, 1, 10),
+            StringToKey::new_argon2(&mut rand::rng(), 1, 1, 10),
             &Password::from("pw"),
         )
         .unwrap();
-        let v4 = v4.to_vec(OsRng).unwrap();
+        let v4 = v4.to_vec(&mut rand::rng()).unwrap();
         let err = check_container(&parse_message(&v4).unwrap()).unwrap_err();
         assert!(err.to_string().contains("not v6"), "{err}");
     }
@@ -962,7 +967,7 @@ mod tests {
             .primary_user_id("Classic <classic@example.com>".into())
             .build()
             .unwrap()
-            .generate(OsRng)
+            .generate(&mut rand::rng())
             .unwrap();
         let err = keyring::check_policy(&classic.to_public_key()).unwrap_err();
         assert!(err.to_string().contains("not post-quantum"), "{err}");

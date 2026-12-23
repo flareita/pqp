@@ -9,9 +9,7 @@ cpufeatures::new!(aes_intrinsics, "aes");
 
 pub fn aes_backend() -> &'static str {
     let hardware = aes_intrinsics::init().get();
-    if cfg!(target_arch = "aarch64") && !cfg!(aes_armv8) {
-        "software (build without aes_armv8; see .cargo/config.toml)"
-    } else if hardware && cfg!(target_arch = "aarch64") {
+    if hardware && cfg!(target_arch = "aarch64") {
         "hardware (ARMv8 Crypto Extensions)"
     } else if hardware && cfg!(any(target_arch = "x86", target_arch = "x86_64")) {
         "hardware (AES-NI)"

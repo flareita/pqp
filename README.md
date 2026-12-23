@@ -234,12 +234,11 @@ cargo build --release
 
 `--version` shows the AES backend in use. On Apple Silicon it uses the ARMv8
 Crypto Extensions. On x86-64 it uses AES-NI. Both are detected at runtime.
-`.cargo/config.toml` enables the ARMv8 code path.
 
 ## Security notes
 
-* This is a small tool built on [rPGP](https://crates.io/crates/pgp) 0.22 with
-  the `pqc` feature (`ml-dsa 0.0.4`, `ml-kem 0.2.3`, `slh-dsa 0.0.3`). None of
+* This is a small tool built on [rPGP](https://crates.io/crates/pgp) 0.23 with
+  the `pqc` feature (`ml-dsa 0.1.3`, `ml-kem 0.3.7`, `slh-dsa 0.2.0`). None of
   these has an independent audit.
 * There is no web of trust. Whoever controls your keyring decides who
   "Bob" is. Check fingerprints out of band.
