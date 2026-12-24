@@ -1,4 +1,5 @@
-# Every new release of pqp updates the formula in flareita/homebrew-tap.
+# Every new release of pqp starts the release workflow of flareita/homebrew-tap,
+# which makes the bottles, tests them and updates the formula.
 # HOMEBREW_TAP_KEY is a deploy key that can write to that repository only.
 name: Homebrew
 
@@ -26,17 +27,14 @@ jobs:
           repository: flareita/homebrew-tap
           ref: main
           ssh-key: ${{ secrets.HOMEBREW_TAP_KEY }}
-      - name: Update the formula
+      - name: Start the release of the tap
         env:
           VERSION: ${{ inputs.version || github.event.release.tag_name }}
         run: |
           VERSION=${VERSION#v}
-          ./update.sh "$VERSION"
-          if git diff --quiet -- Formula/pqp.rb; then
-            echo "the formula is already at $VERSION"
-            exit 0
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          # A branch left by a failed attempt would not start it again.
+          if git ls-remote --exit-code --heads origin "pqp-$VERSION" >/dev/null; then
+            git push origin --delete "refs/heads/pqp-$VERSION"
           fi
-          git config user.name flare
-          git config user.email 25524205+flareita@users.noreply.github.com
-          git commit -m "pqp $VERSION" -- Formula/pqp.rb
-          git push
+          git push origin "HEAD:refs/heads/pqp-$VERSION"
