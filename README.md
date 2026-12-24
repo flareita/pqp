@@ -6,6 +6,15 @@ already know `pqp`.
 
 ## Everyday use
 
+Install or update it with Homebrew, on macOS and Linux:
+
+```console
+brew install flareita/tap/pqp
+```
+
+Programs for Windows, macOS and Linux are also on the
+[releases page](https://github.com/flareita/pqp/releases), with `SHA256SUMS`.
+
 ```console
 # 1. Create your key (you will be asked for a passphrase)
 pqp --quick-generate-key 'Alice <alice@example.com>'
